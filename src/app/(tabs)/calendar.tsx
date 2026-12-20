@@ -4,7 +4,7 @@ import HeaderTabs from '@/components/HeaderTabs';
 import { CalendarList } from 'react-native-calendars';
 import { StyleSheet, View } from 'react-native';
 import { texts } from '@/database/texts';
-import { colors } from '@/theme';
+import { colors, radius, spacing } from '@/theme';
 
 export default function CalendarScreen() {
   return (
@@ -45,7 +45,7 @@ const styles = StyleSheet.create({
     width: '100%',
   },
   calendar: {
-    marginTop: 10,
-    borderRadius: 10,
+    marginTop: spacing.md,
+    borderRadius: radius.sm,
   },
 });

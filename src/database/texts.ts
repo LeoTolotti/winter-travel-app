@@ -17,5 +17,6 @@ export const texts = {
     logout: 'Logout',
     selectedDay: 'Selected Day',
     calendar: 'Calendar',
+    noResults: 'No destinations found',
   },
 };

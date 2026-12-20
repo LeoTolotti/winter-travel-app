@@ -34,19 +34,21 @@ export function useFavorites(destinations: Destination[]) {
     };
   }, []);
 
-  const toggleFavorite = useCallback(
-    (id: number) => {
-      changedByUser.current = true;
-      const next = favorites.includes(id)
-        ? favorites.filter((fav) => fav !== id)
-        : [...favorites, id];
-      setFavorites(next);
-      AsyncStorage.setItem(FAVORITES_KEY, JSON.stringify(next)).catch(() => {
-        // Saving failed: the change still applies for this session
-      });
-    },
-    [favorites],
-  );
+  // Save after a user change; the defaults and the loaded list are not written back
+  useEffect(() => {
+    if (!changedByUser.current) return;
+    AsyncStorage.setItem(FAVORITES_KEY, JSON.stringify(favorites)).catch(() => {
+      // Saving failed: the change still applies for this session
+    });
+  }, [favorites]);
+
+  // Stable identity, so memoized cards do not re-render on every toggle
+  const toggleFavorite = useCallback((id: number) => {
+    changedByUser.current = true;
+    setFavorites((prev) =>
+      prev.includes(id) ? prev.filter((fav) => fav !== id) : [...prev, id],
+    );
+  }, []);
 
   const isFavorite = useCallback(
     (id: number) => favorites.includes(id),

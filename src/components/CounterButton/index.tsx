@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
-import { colors, fontSizes } from '@/theme';
+import { colors, fontSizes, radius } from '@/theme';
 
 interface Props {
   count: number;
@@ -60,7 +60,7 @@ const styles = StyleSheet.create({
   button: {
     width: 40,
     height: 50,
-    borderRadius: 20,
+    borderRadius: radius.lg,
     backgroundColor: colors.primary,
     alignItems: 'center',
     justifyContent: 'center',

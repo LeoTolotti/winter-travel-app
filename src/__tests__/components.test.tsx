@@ -42,13 +42,18 @@ describe('CounterButton', () => {
 
 describe('ListDestinations', () => {
   it('shows only destinations of the selected category', async () => {
-    await render(<ListDestinations selectedCategory="Skiing" />);
-
-    const skiing = winterDestinations.filter((d) =>
-      d.categories.includes('Skiing'),
-    );
-    const others = winterDestinations.filter(
-      (d) => !d.categories.includes('Skiing'),
+    // A small sample, so every match fits in the first render of the list
+    const skiing = winterDestinations
+      .filter((d) => d.categories.includes('Skiing'))
+      .slice(0, 2);
+    const others = winterDestinations
+      .filter((d) => !d.categories.includes('Skiing'))
+      .slice(0, 2);
+    await render(
+      <ListDestinations
+        selectedCategory="Skiing"
+        destinations={[...skiing, ...others]}
+      />,
     );
 
     skiing.forEach((d) => expect(screen.getByText(d.name)).toBeOnTheScreen());

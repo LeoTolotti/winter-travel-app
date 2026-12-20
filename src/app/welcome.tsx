@@ -1,25 +1,33 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import {
   View,
   Text,
   StyleSheet,
   Pressable,
-  Image,
   Animated,
-  Dimensions,
   useAnimatedValue,
+  useWindowDimensions,
 } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { Image } from 'expo-image';
+import { winterDestinations } from '@/database/destinations';
 import { URLs } from '@/utils/urls';
 import { Pages } from '@/utils/pages';
 import { texts } from '@/database/texts';
-import { colors, fonts, fontSizes } from '@/theme';
-
-const { width, height } = Dimensions.get('window');
-const borderRadiusTop = Math.min(width, height) * 0.15;
+import { colors, fontSizes, fonts, radius, spacing } from '@/theme';
 
 export default function Welcome() {
   const scaleAnim = useAnimatedValue(0.3);
+  const window = useWindowDimensions();
+  const imageRadius = Math.min(window.width, window.height) * 0.15;
+
+  // Warm the disk cache with the first cards while the welcome screen is open
+  useEffect(() => {
+    Image.prefetch(
+      winterDestinations.slice(0, 4).map((d) => d.image),
+      'disk',
+    );
+  }, []);
 
   const handleHome = () => Pages.home();
 
@@ -35,15 +43,19 @@ export default function Welcome() {
   return (
     <View style={styles.container}>
       <Animated.View
-        style={[styles.boxImage, { transform: [{ scale: scaleAnim }] }]}
+        style={[
+          styles.boxImage,
+          { borderRadius: imageRadius, transform: [{ scale: scaleAnim }] },
+        ]}
       >
         <Image
-          style={styles.image}
+          style={[styles.image, { borderRadius: imageRadius - 6 }]}
           source={{
             uri: URLs.index.img,
           }}
           onLoadEnd={onLoadEnd}
-          resizeMode="cover"
+          contentFit="cover"
+          cachePolicy="disk"
         />
       </Animated.View>
 
@@ -71,19 +83,17 @@ const styles = StyleSheet.create({
     backgroundColor: colors.backgroundDark,
     width: '100%',
     height: '60%',
-    borderRadius: borderRadiusTop,
     position: 'relative',
   },
 
   image: {
     flex: 1,
     width: '100%',
-    borderRadius: borderRadiusTop - 6,
   },
   boxText: {
     flex: 1,
-    padding: 36,
-    gap: 32,
+    padding: spacing.xxxl,
+    gap: spacing.xxxl,
   },
   title: {
     fontFamily: fonts.serif,
@@ -98,14 +108,14 @@ const styles = StyleSheet.create({
   },
   button: {
     backgroundColor: colors.primary,
-    paddingHorizontal: 16,
-    paddingVertical: 10,
+    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.md,
     alignSelf: 'flex-start',
-    borderRadius: 8,
+    borderRadius: radius.sm,
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    gap: 10,
+    gap: spacing.md,
   },
   textButton: {
     color: colors.textOnDark,

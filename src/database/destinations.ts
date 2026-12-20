@@ -12,6 +12,7 @@ export const winterDestinations: Destination[] = [
     categories: ['Skiing', 'Romantic', 'Luxury'],
     image:
       'https://images.pexels.com/photos/30748793/pexels-photo-30748793.jpeg?auto=compress&cs=tinysrgb&w=800',
+    blurhash: 'LADd3J.AxvtR01S*ozRkcIkYM{kD',
     favorite: true,
   },
   {
@@ -25,6 +26,7 @@ export const winterDestinations: Destination[] = [
     categories: ['Adventure', 'Nature'],
     image:
       'https://images.pexels.com/photos/1450078/pexels-photo-1450078.jpeg?auto=compress&cs=tinysrgb&w=800',
+    blurhash: 'LPD,M?ShIBRj^kR+ozR*~VR*NGWC',
     favorite: false,
   },
   {
@@ -38,6 +40,7 @@ export const winterDestinations: Destination[] = [
     categories: ['Skiing', 'Cultural', 'Family'],
     image:
       'https://images.pexels.com/photos/31112550/pexels-photo-31112550.jpeg?auto=compress&cs=tinysrgb&w=800',
+    blurhash: 'LNJlQ[Nfx]%MK7RjjEoL~qkCV=xa',
     favorite: true,
   },
   {
@@ -51,6 +54,7 @@ export const winterDestinations: Destination[] = [
     categories: ['Luxury', 'Skiing', 'Gastronomy'],
     image:
       'https://images.pexels.com/photos/30161227/pexels-photo-30161227.jpeg?auto=compress&cs=tinysrgb&w=800',
+    blurhash: 'LCH2$f_4of%N00xvt7Rj0MIURPNF',
     favorite: false,
   },
   {
@@ -64,6 +68,7 @@ export const winterDestinations: Destination[] = [
     categories: ['Family', 'Nature', 'Adventure'],
     image:
       'https://images.pexels.com/photos/28991564/pexels-photo-28991564.jpeg?auto=compress&cs=tinysrgb&w=800',
+    blurhash: 'LmKeNBtRM{of-;ofWBj]_NWBofof',
     favorite: true,
   },
   {
@@ -77,6 +82,7 @@ export const winterDestinations: Destination[] = [
     categories: ['Skiing', 'Romantic', 'Luxury'],
     image:
       'https://images.pexels.com/photos/29794379/pexels-photo-29794379.jpeg?auto=compress&cs=tinysrgb&w=800',
+    blurhash: 'LWHMN7aeR3xuKl9aMwt6t:bd-;RP',
     favorite: false,
   },
   {
@@ -90,6 +96,7 @@ export const winterDestinations: Destination[] = [
     categories: ['Luxury', 'Skiing'],
     image:
       'https://images.pexels.com/photos/30151209/pexels-photo-30151209.jpeg?auto=compress&cs=tinysrgb&w=800',
+    blurhash: 'LWCPxAt9W=og_4WZW=ogx^IpR.of',
     favorite: true,
   },
   {
@@ -103,6 +110,7 @@ export const winterDestinations: Destination[] = [
     categories: ['Nature', 'Adventure', 'Family'],
     image:
       'https://images.pexels.com/photos/15549014/pexels-photo-15549014.jpeg?auto=compress&cs=tinysrgb&w=800',
+    blurhash: 'LqF$*LxZkDR-yZxVbIbIo#R-Rja#',
     favorite: false,
   },
   {
@@ -116,6 +124,7 @@ export const winterDestinations: Destination[] = [
     categories: ['Skiing', 'Adventure'],
     image:
       'https://images.pexels.com/photos/1789492/pexels-photo-1789492.jpeg?auto=compress&cs=tinysrgb&w=800',
+    blurhash: 'LPE:i5wGEmItX.Ny$wxZ~q%MNHR-',
     favorite: true,
   },
   {
@@ -129,6 +138,7 @@ export const winterDestinations: Destination[] = [
     categories: ['Skiing', 'Family'],
     image:
       'https://images.pexels.com/photos/25729693/pexels-photo-25729693.jpeg?auto=compress&cs=tinysrgb&w=800',
+    blurhash: 'LzG+:mx]WVof_NjZaeoexCV?fPj[',
     favorite: false,
   },
   {
@@ -142,6 +152,7 @@ export const winterDestinations: Destination[] = [
     categories: ['Skiing', 'Adventure'],
     image:
       'https://images.pexels.com/photos/11568270/pexels-photo-11568270.jpeg?auto=compress&cs=tinysrgb&w=800',
+    blurhash: 'LcK.J3%MRkWYKRWWoft7~qM|RjRj',
     favorite: true,
   },
   {
@@ -155,6 +166,7 @@ export const winterDestinations: Destination[] = [
     categories: ['Luxury', 'Romantic'],
     image:
       'https://images.pexels.com/photos/6477283/pexels-photo-6477283.jpeg?auto=compress&cs=tinysrgb&w=800',
+    blurhash: 'LjBqfBa$W@Wa.As*W?RkyGt7WrWB',
     favorite: false,
   },
   {
@@ -168,6 +180,7 @@ export const winterDestinations: Destination[] = [
     categories: ['Skiing', 'Adventure', 'Cultural'],
     image:
       'https://images.pexels.com/photos/30604203/pexels-photo-30604203.jpeg?auto=compress&cs=tinysrgb&w=800',
+    blurhash: 'LAHVe=_NIU_3K900xuIVDj-;IUof',
     favorite: false,
   },
   {
@@ -181,6 +194,7 @@ export const winterDestinations: Destination[] = [
     categories: ['Family', 'Cultural', 'Nature'],
     image:
       'https://images.pexels.com/photos/31096927/pexels-photo-31096927.jpeg?auto=compress&cs=tinysrgb&w=800',
+    blurhash: 'L5Hf0S?wM{~q00E3D*Io5tj]IV9G',
     favorite: true,
   },
   {
@@ -194,6 +208,7 @@ export const winterDestinations: Destination[] = [
     categories: ['Skiing', 'Adventure'],
     image:
       'https://images.pexels.com/photos/2333866/pexels-photo-2333866.jpeg?auto=compress&cs=tinysrgb&w=800',
+    blurhash: 'LxMRGUt8kDt7_NWBRjj[ITj[ofay',
     favorite: false,
   },
   {
@@ -207,6 +222,7 @@ export const winterDestinations: Destination[] = [
     categories: ['Family', 'Cultural', 'Romantic'],
     image:
       'https://images.pexels.com/photos/3101546/pexels-photo-3101546.jpeg?auto=compress&cs=tinysrgb&w=800',
+    blurhash: 'LpKnMFt7Rjof_NR*jaWB?bt7ofof',
     favorite: true,
   },
   {
@@ -220,6 +236,7 @@ export const winterDestinations: Destination[] = [
     categories: ['Luxury', 'Romantic'],
     image:
       'https://images.pexels.com/photos/14187938/pexels-photo-14187938.jpeg?auto=compress&cs=tinysrgb&w=800',
+    blurhash: 'LA4x+NtBW9f*E=S,W8bKtWo$s.a{',
     favorite: false,
   },
   {
@@ -233,6 +250,7 @@ export const winterDestinations: Destination[] = [
     categories: ['Nature', 'Adventure'],
     image:
       'https://images.pexels.com/photos/28489281/pexels-photo-28489281.jpeg?auto=compress&cs=tinysrgb&w=800',
+    blurhash: 'LRF~zB%MRjoL?do#Rjt8Roxuj]fl',
     favorite: false,
   },
   {
@@ -246,6 +264,7 @@ export const winterDestinations: Destination[] = [
     categories: ['Family', 'Skiing'],
     image:
       'https://images.pexels.com/photos/32613124/pexels-photo-32613124.jpeg?auto=compress&cs=tinysrgb&w=800',
+    blurhash: 'L77_czpKo~x^.Tx^tlx^9^s;aKRP',
     favorite: true,
   },
   {
@@ -259,6 +278,7 @@ export const winterDestinations: Destination[] = [
     categories: ['Nature', 'Skiing', 'Romantic'],
     image:
       'https://images.pexels.com/photos/16171186/pexels-photo-16171186.jpeg?auto=compress&cs=tinysrgb&w=800',
+    blurhash: 'L34W;QpZ4TVP00aM.lW9*KWbTUtL',
     favorite: true,
   },
 ];

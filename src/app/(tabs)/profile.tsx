@@ -12,7 +12,7 @@ import { URLs } from '@/utils/urls';
 import { Pages } from '@/utils/pages';
 import { useState } from 'react';
 import { texts } from '@/database/texts';
-import { colors, fontSizes } from '@/theme';
+import { colors, fontSizes, radius, spacing } from '@/theme';
 
 export default function Profile() {
   const handleExit = () => Pages.index();
@@ -68,20 +68,20 @@ const styles = StyleSheet.create({
     backgroundColor: colors.background,
   },
   scroll: {
-    padding: 24,
+    padding: spacing.xxl,
     alignItems: 'center',
     justifyContent: 'center',
     flex: 1,
   },
   avatarContainer: {
     alignItems: 'center',
-    marginBottom: 32,
+    marginBottom: spacing.xxxl,
   },
   avatar: {
     width: 100,
     height: 100,
     borderRadius: 50,
-    marginBottom: 12,
+    marginBottom: spacing.md,
   },
   name: {
     fontSize: fontSizes.xxl,
@@ -93,15 +93,15 @@ const styles = StyleSheet.create({
   },
   section: {
     width: '100%',
-    gap: 16,
+    gap: spacing.lg,
   },
   option: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
-    padding: 16,
+    gap: spacing.md,
+    padding: spacing.lg,
     backgroundColor: colors.surfaceMuted,
-    borderRadius: 10,
+    borderRadius: radius.sm,
   },
   optionText: {
     fontSize: fontSizes.md,

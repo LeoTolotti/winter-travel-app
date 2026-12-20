@@ -1,24 +1,27 @@
+import { memo } from 'react';
+import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import CachedImage from '@/components/CachedImage';
+import { colors, fontSizes, radius, spacing } from '@/theme';
 import type { Destination } from '@/types/destination';
-import React from 'react';
-import { StyleSheet, Text, TouchableOpacity, Image, View } from 'react-native';
-import { colors, fontSizes } from '@/theme';
 
 interface Props {
   destiny: Destination;
   openModal: (destiny: Destination) => void;
 }
 
-export default function CardLocations({ destiny, openModal }: Props) {
+function CardLocations({ destiny, openModal }: Props) {
   return (
     <TouchableOpacity
       activeOpacity={0.8}
       style={styles.card}
       onPress={() => openModal(destiny)}
+      accessibilityRole="button"
+      accessibilityLabel={destiny.name}
     >
-      <Image
+      <CachedImage
+        uri={destiny.image}
+        blurhash={destiny.blurhash}
         style={styles.image}
-        source={{ uri: destiny.image }}
-        resizeMode="cover"
       />
 
       <View style={styles.overlay}>
@@ -30,15 +33,14 @@ export default function CardLocations({ destiny, openModal }: Props) {
   );
 }
 
+export default memo(CardLocations);
+
 const styles = StyleSheet.create({
   card: {
-    width: '48%',
+    flex: 1,
     aspectRatio: 1,
     backgroundColor: colors.imagePlaceholder,
-    borderRadius: 8,
-    marginBottom: 16,
-    justifyContent: 'center',
-    alignItems: 'center',
+    borderRadius: radius.sm,
     overflow: 'hidden',
   },
   image: {
@@ -49,8 +51,8 @@ const styles = StyleSheet.create({
     position: 'absolute',
     bottom: 0,
     width: '100%',
-    padding: 20,
-    borderRadius: 8,
+    padding: spacing.xl,
+    borderRadius: radius.sm,
     backgroundColor: colors.scrim,
   },
   name: {
