@@ -1,6 +1,17 @@
 import { Colors } from '@/utils/colors';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Tabs } from 'expo-router';
+import type { ComponentProps } from 'react';
+import type { ColorValue } from 'react-native';
+
+type IconName = ComponentProps<typeof Ionicons>['name'];
+
+// expo-router types the tab color as ColorValue, while Ionicons expects
+// string | OpaqueColorValue; the tab bar always passes a plain string
+const tabIcon = (name: IconName) =>
+  function TabIcon({ color, size }: { color: ColorValue; size: number }) {
+    return <Ionicons name={name} size={size} color={color as string} />;
+  };
 
 export default function TabsLayout() {
   return (
@@ -36,34 +47,26 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="home"
         options={{
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="home-sharp" size={size} color={color} />
-          ),
+          tabBarIcon: tabIcon('home-sharp'),
         }}
       />
 
       <Tabs.Screen
         name="calendar"
         options={{
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="calendar-sharp" size={size} color={color} />
-          ),
+          tabBarIcon: tabIcon('calendar-sharp'),
         }}
       />
       <Tabs.Screen
         name="search"
         options={{
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="search-sharp" size={size} color={color} />
-          ),
+          tabBarIcon: tabIcon('search-sharp'),
         }}
       />
       <Tabs.Screen
         name="profile"
         options={{
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="person-sharp" size={size} color={color} />
-          ),
+          tabBarIcon: tabIcon('person-sharp'),
         }}
       />
     </Tabs>

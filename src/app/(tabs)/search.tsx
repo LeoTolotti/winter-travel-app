@@ -13,13 +13,14 @@ import {
   View,
   ScrollView,
   TextInput,
+  type TextInputInstance,
   Dimensions,
 } from 'react-native';
 const { width: screenWidth } = Dimensions.get('window');
 
 export default function Search() {
   const [searchText, setSearchText] = useState('');
-  const inputRef = useRef<TextInput>(null);
+  const inputRef = useRef<TextInputInstance>(null);
 
   useEffect(() => {
     inputRef.current?.focus();

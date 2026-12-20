@@ -1,5 +1,10 @@
-import React, { useRef, useCallback } from 'react';
-import { Animated, StyleSheet, ViewStyle } from 'react-native';
+import React, { useCallback } from 'react';
+import {
+  Animated,
+  StyleSheet,
+  useAnimatedValue,
+  ViewStyle,
+} from 'react-native';
 import { useFocusEffect } from 'expo-router';
 
 interface Props {
@@ -8,8 +13,8 @@ interface Props {
 }
 
 export const FocusAnimatedView: React.FC<Props> = ({ children, style }) => {
-  const scaleAnim = useRef(new Animated.Value(0.8)).current;
-  const opacityAnim = useRef(new Animated.Value(0)).current;
+  const scaleAnim = useAnimatedValue(0.8);
+  const opacityAnim = useAnimatedValue(0);
 
   const animateIn = useCallback(() => {
     scaleAnim.setValue(0.8);
