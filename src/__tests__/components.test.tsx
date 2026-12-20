@@ -3,6 +3,7 @@ import { fireEvent, render, screen } from '@testing-library/react-native';
 import { useState } from 'react';
 import { Alert, type AlertButton } from 'react-native';
 import CounterButton from '@/components/CounterButton';
+import DestinationGrid from '@/components/DestinationGrid';
 import ListDestinations from '@/components/ListDestinations';
 import ModalSelected from '@/components/ModalSelected';
 import StarRating from '@/components/StarRating';
@@ -190,5 +191,30 @@ describe('ModalSelected', () => {
 
     await fireEvent.press(screen.getByLabelText('Close'));
     expect(onClose).toHaveBeenCalled();
+  });
+});
+
+describe('DestinationGrid', () => {
+  it('renders an odd number of cards without an extra card', async () => {
+    const three = winterDestinations.slice(0, 3);
+    await render(
+      <DestinationGrid
+        destinations={three}
+        onSelect={jest.fn()}
+        emptyText="None"
+      />,
+    );
+    expect(screen.getAllByRole('button')).toHaveLength(3);
+  });
+
+  it('shows the empty text when there is nothing to list', async () => {
+    await render(
+      <DestinationGrid
+        destinations={[]}
+        onSelect={jest.fn()}
+        emptyText="None"
+      />,
+    );
+    expect(screen.getByText('None')).toBeOnTheScreen();
   });
 });
