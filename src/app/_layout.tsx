@@ -1,8 +1,9 @@
 import { Merriweather_400Regular } from '@expo-google-fonts/merriweather';
 import { useFonts } from 'expo-font';
-import { Slot } from 'expo-router';
+import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
+import { FavoritesProvider } from '@/hooks/useFavorites';
 import { fonts } from '@/theme';
 
 SplashScreen.preventAutoHideAsync();
@@ -20,5 +21,9 @@ export default function Layout() {
 
   if (!ready) return null;
 
-  return <Slot />;
+  return (
+    <FavoritesProvider>
+      <Stack screenOptions={{ headerShown: false }} />
+    </FavoritesProvider>
+  );
 }

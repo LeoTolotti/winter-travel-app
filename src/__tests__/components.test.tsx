@@ -3,11 +3,17 @@ import { fireEvent, render, screen } from '@testing-library/react-native';
 import { useState } from 'react';
 import { Alert, type AlertButton } from 'react-native';
 import CounterButton from '@/components/CounterButton';
+import DestinationGrid from '@/components/DestinationGrid';
 import ListDestinations from '@/components/ListDestinations';
 import ModalSelected from '@/components/ModalSelected';
 import StarRating from '@/components/StarRating';
 import { winterDestinations } from '@/database/destinations';
-import { FAVORITES_KEY } from '@/hooks/useFavorites';
+import { Text } from 'react-native';
+import {
+  FAVORITES_KEY,
+  FavoritesProvider,
+  useFavorites,
+} from '@/hooks/useFavorites';
 
 function Counter() {
   const [count, setCount] = useState(1);
@@ -51,10 +57,12 @@ describe('ListDestinations', () => {
       .filter((d) => !d.categories.includes('Skiing'))
       .slice(0, 2);
     await render(
-      <ListDestinations
-        selectedCategory="Skiing"
-        destinations={[...skiing, ...others]}
-      />,
+      <FavoritesProvider>
+        <ListDestinations
+          selectedCategory="Skiing"
+          destinations={[...skiing, ...others]}
+        />
+      </FavoritesProvider>,
     );
 
     skiing.forEach((d) => expect(screen.getByText(d.name)).toBeOnTheScreen());
@@ -67,7 +75,11 @@ describe('ListDestinations', () => {
   beforeEach(() => AsyncStorage.clear());
 
   it('starts with the favorites marked in the data', async () => {
-    await render(<ListDestinations selectedCategory="All" />);
+    await render(
+      <FavoritesProvider>
+        <ListDestinations selectedCategory="All" />
+      </FavoritesProvider>,
+    );
 
     expect(
       screen.getByLabelText(`Remove ${favorite.name} from favorites`),
@@ -78,7 +90,11 @@ describe('ListDestinations', () => {
   });
 
   it('toggles a favorite and saves it', async () => {
-    await render(<ListDestinations selectedCategory="All" />);
+    await render(
+      <FavoritesProvider>
+        <ListDestinations selectedCategory="All" />
+      </FavoritesProvider>,
+    );
 
     await fireEvent.press(
       screen.getByLabelText(`Add ${notFavorite.name} to favorites`),
@@ -91,9 +107,33 @@ describe('ListDestinations', () => {
     expect(saved).toContain(notFavorite.id);
   });
 
+  it('shares the favorites with other screens', async () => {
+    function FavoriteCount() {
+      const { favorites } = useFavorites();
+      return <Text>{`${favorites.length} favorites`}</Text>;
+    }
+    await render(
+      <FavoritesProvider>
+        <ListDestinations selectedCategory="All" />
+        <FavoriteCount />
+      </FavoritesProvider>,
+    );
+    const before = winterDestinations.filter((d) => d.favorite).length;
+    expect(screen.getByText(`${before} favorites`)).toBeOnTheScreen();
+
+    await fireEvent.press(
+      screen.getByLabelText(`Add ${notFavorite.name} to favorites`),
+    );
+    expect(screen.getByText(`${before + 1} favorites`)).toBeOnTheScreen();
+  });
+
   it('restores the saved favorites', async () => {
     await AsyncStorage.setItem(FAVORITES_KEY, JSON.stringify([notFavorite.id]));
-    await render(<ListDestinations selectedCategory="All" />);
+    await render(
+      <FavoritesProvider>
+        <ListDestinations selectedCategory="All" />
+      </FavoritesProvider>,
+    );
 
     expect(
       await screen.findByLabelText(`Remove ${notFavorite.name} from favorites`),
@@ -151,5 +191,30 @@ describe('ModalSelected', () => {
 
     await fireEvent.press(screen.getByLabelText('Close'));
     expect(onClose).toHaveBeenCalled();
+  });
+});
+
+describe('DestinationGrid', () => {
+  it('renders an odd number of cards without an extra card', async () => {
+    const three = winterDestinations.slice(0, 3);
+    await render(
+      <DestinationGrid
+        destinations={three}
+        onSelect={jest.fn()}
+        emptyText="None"
+      />,
+    );
+    expect(screen.getAllByRole('button')).toHaveLength(3);
+  });
+
+  it('shows the empty text when there is nothing to list', async () => {
+    await render(
+      <DestinationGrid
+        destinations={[]}
+        onSelect={jest.fn()}
+        emptyText="None"
+      />,
+    );
+    expect(screen.getByText('None')).toBeOnTheScreen();
   });
 });
