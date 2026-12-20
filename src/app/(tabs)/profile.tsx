@@ -12,6 +12,7 @@ import { URLs } from '@/utils/urls';
 import { Pages } from '@/utils/pages';
 import { useState } from 'react';
 import { texts } from '@/database/texts';
+import { colors, fontSizes } from '@/theme';
 
 export default function Profile() {
   const handleExit = () => Pages.index();
@@ -31,23 +32,27 @@ export default function Profile() {
 
         <View style={styles.section}>
           <TouchableOpacity style={styles.option}>
-            <Ionicons name="heart-outline" size={22} color="#333" />
+            <Ionicons name="heart-outline" size={22} color={colors.textBody} />
             <Text style={styles.optionText}>{texts.en.favorites}</Text>
           </TouchableOpacity>
 
           <TouchableOpacity style={styles.option}>
-            <Ionicons name="time-outline" size={22} color="#333" />
+            <Ionicons name="time-outline" size={22} color={colors.textBody} />
             <Text style={styles.optionText}>{texts.en.travelHistory}</Text>
           </TouchableOpacity>
 
           <TouchableOpacity style={styles.option}>
-            <Ionicons name="settings-outline" size={22} color="#333" />
+            <Ionicons
+              name="settings-outline"
+              size={22}
+              color={colors.textBody}
+            />
             <Text style={styles.optionText}>{texts.en.settings}</Text>
           </TouchableOpacity>
 
           <TouchableOpacity style={styles.option} onPress={handleExit}>
-            <Ionicons name="log-out-outline" size={22} color="#e53935" />
-            <Text style={[styles.optionText, { color: '#e53935' }]}>
+            <Ionicons name="log-out-outline" size={22} color={colors.danger} />
+            <Text style={[styles.optionText, { color: colors.danger }]}>
               {texts.en.logout}
             </Text>
           </TouchableOpacity>
@@ -60,7 +65,7 @@ export default function Profile() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: colors.background,
   },
   scroll: {
     padding: 24,
@@ -79,12 +84,12 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   name: {
-    fontSize: 22,
+    fontSize: fontSizes.xxl,
     fontWeight: 'bold',
   },
   email: {
-    fontSize: 14,
-    color: '#777',
+    fontSize: fontSizes.sm,
+    color: colors.textMuted,
   },
   section: {
     width: '100%',
@@ -95,12 +100,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 12,
     padding: 16,
-    backgroundColor: '#f4f4f4',
+    backgroundColor: colors.surfaceMuted,
     borderRadius: 10,
   },
   optionText: {
-    fontSize: 16,
+    fontSize: fontSizes.md,
     fontWeight: '500',
-    color: '#333',
+    color: colors.textBody,
   },
 });

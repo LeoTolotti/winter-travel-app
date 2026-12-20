@@ -9,13 +9,13 @@ import {
   View,
 } from 'react-native';
 
-import { Colors } from '@/utils/colors';
 import CounterButton from '@/components/CounterButton';
 import { useState } from 'react';
 import CachedImage from '@/components/CachedImage';
 import { texts } from '@/database/texts';
 import type { Destination } from '@/types/destination';
 import { formatPrice, splitName } from '@/utils/destination';
+import { colors, fontSizes } from '@/theme';
 
 const { width: screenWidth, height: screenHeight } = Dimensions.get('window');
 const borderRadiusTop = Math.min(screenWidth, screenHeight) * 0.15;
@@ -48,7 +48,7 @@ export default function ModalSelected({ selectedDestination, onClose }: Props) {
           accessibilityRole="button"
           accessibilityLabel="Close"
         >
-          <Ionicons name="close" size={32} color="#000" />
+          <Ionicons name="close" size={32} color={colors.textStrong} />
         </TouchableOpacity>
         {selectedDestination && (
           <>
@@ -118,7 +118,7 @@ export default function ModalSelected({ selectedDestination, onClose }: Props) {
 const styles = StyleSheet.create({
   modalContainer: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: colors.background,
     alignItems: 'center',
     position: 'relative',
   },
@@ -127,7 +127,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     bottom: 0,
     zIndex: 2,
-    backgroundColor: Colors.snow,
+    backgroundColor: colors.surface,
     borderRadius: borderRadiusTop,
     padding: 30,
   },
@@ -154,20 +154,20 @@ const styles = StyleSheet.create({
     gap: 20,
   },
   modalTitle: {
-    fontSize: 24,
+    fontSize: fontSizes.xxl,
     fontWeight: '700',
   },
   textButton: {
-    fontSize: 16,
+    fontSize: fontSizes.md,
     fontWeight: '700',
-    color: Colors.snow,
+    color: colors.surface,
   },
   modalText: {
-    fontSize: 16,
+    fontSize: fontSizes.md,
     fontWeight: '500',
   },
   buyButton: {
-    backgroundColor: Colors.buttonSecondary,
+    backgroundColor: colors.primary,
     padding: 20,
     borderRadius: 20,
   },
@@ -177,6 +177,6 @@ const styles = StyleSheet.create({
     right: 20,
     zIndex: 10,
     borderRadius: 999,
-    backgroundColor: Colors.snow,
+    backgroundColor: colors.surface,
   },
 });

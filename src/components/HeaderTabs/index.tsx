@@ -1,8 +1,8 @@
-import { Colors } from '@/utils/colors';
 import { Pages } from '@/utils/pages';
 import { URLs } from '@/utils/urls';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { colors, fonts, fontSizes } from '@/theme';
 
 interface Props {
   text: string;
@@ -38,14 +38,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   text: {
-    fontFamily: 'Merriweather',
-    color: Colors.shadow,
-    fontSize: 32,
+    fontFamily: fonts.serif,
+    color: colors.text,
+    fontSize: fontSizes.display,
   },
   boxImage: {
     position: 'absolute',
     right: 15,
-    shadowColor: '#000',
+    shadowColor: colors.shadow,
     shadowOffset: { width: 0, height: 5 },
     shadowOpacity: 0.25,
     shadowRadius: 3.5,

@@ -1,31 +1,24 @@
-// app/_layout.tsx ou App.js
-import {
-  useFonts,
-  Merriweather_400Regular,
-} from '@expo-google-fonts/merriweather';
+import { Merriweather_400Regular } from '@expo-google-fonts/merriweather';
+import { useFonts } from 'expo-font';
 import { Slot } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
-import { useCallback } from 'react';
-import { View } from 'react-native';
+import { useEffect } from 'react';
+import { fonts } from '@/theme';
 
 SplashScreen.preventAutoHideAsync();
 
 export default function Layout() {
-  const [fontsLoaded] = useFonts({
-    Merriweather_400Regular,
+  // Only the regular weight is used; the key is the fontFamily name in styles
+  const [fontsLoaded, fontError] = useFonts({
+    [fonts.serif]: Merriweather_400Regular,
   });
+  const ready = fontsLoaded || fontError !== null;
 
-  const onLayoutRootView = useCallback(async () => {
-    if (fontsLoaded) {
-      await SplashScreen.hideAsync();
-    }
-  }, [fontsLoaded]);
+  useEffect(() => {
+    if (ready) SplashScreen.hideAsync();
+  }, [ready]);
 
-  if (!fontsLoaded) return null;
+  if (!ready) return null;
 
-  return (
-    <View onLayout={onLayoutRootView} style={{ flex: 1 }}>
-      <Slot />
-    </View>
-  );
+  return <Slot />;
 }

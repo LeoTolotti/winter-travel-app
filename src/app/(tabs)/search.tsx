@@ -16,6 +16,7 @@ import {
   type TextInputInstance,
   Dimensions,
 } from 'react-native';
+import { colors, fontSizes } from '@/theme';
 const { width: screenWidth } = Dimensions.get('window');
 
 export default function Search() {
@@ -77,7 +78,7 @@ const styles = StyleSheet.create({
   centered: {
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#fff',
+    backgroundColor: colors.background,
   },
   container: {
     flex: 1,
@@ -98,13 +99,13 @@ const styles = StyleSheet.create({
   },
 
   text: {
-    fontSize: 32,
+    fontSize: fontSizes.display,
     fontWeight: 'bold',
-    color: '#000',
+    color: colors.textStrong,
   },
   input: {
     height: 40,
-    borderColor: '#999',
+    borderColor: colors.placeholder,
     borderWidth: 1,
     borderRadius: 8,
     paddingHorizontal: 12,

@@ -1,6 +1,7 @@
 import type { Destination } from '@/types/destination';
 import React from 'react';
 import { StyleSheet, Text, TouchableOpacity, Image, View } from 'react-native';
+import { colors, fontSizes } from '@/theme';
 
 interface Props {
   destiny: Destination;
@@ -33,7 +34,7 @@ const styles = StyleSheet.create({
   card: {
     width: '48%',
     aspectRatio: 1,
-    backgroundColor: '#f2f2f2',
+    backgroundColor: colors.imagePlaceholder,
     borderRadius: 8,
     marginBottom: 16,
     justifyContent: 'center',
@@ -50,13 +51,13 @@ const styles = StyleSheet.create({
     width: '100%',
     padding: 20,
     borderRadius: 8,
-    backgroundColor: 'rgba(0,0,0,0.4)',
+    backgroundColor: colors.scrim,
   },
   name: {
-    color: '#fff',
-    fontSize: 12,
+    color: colors.textOnImage,
+    fontSize: fontSizes.xs,
     fontWeight: '600',
-    textShadowColor: 'rgba(0,0,0,0.6)',
+    textShadowColor: colors.textShadow,
     textShadowOffset: { width: 0, height: 1 },
     textShadowRadius: 4,
   },
