@@ -1,59 +1,65 @@
-# ❄️ Travel App: Winter Holiday Booking
+# ❄️ Winter Travel
 
-A mobile app to discover and book winter holiday packages, built with **React Native**, **Expo** and **TypeScript**. Built over a weekend as a UI/UX study: smooth animations, tab navigation and well-organised static data.
+A mobile app to discover and book winter holiday trips, built with **React Native**, **Expo** and **TypeScript**. It started as a weekend UI study and has since been brought up to date: Expo SDK 58, a theme with design tokens, virtualized lists, saved favorites and a booking flow.
 
 [![CI](https://github.com/LeoTolotti/winter-travel-app/actions/workflows/ci.yml/badge.svg)](https://github.com/LeoTolotti/winter-travel-app/actions/workflows/ci.yml)
-![React Native](https://img.shields.io/badge/React_Native-20232A?style=flat-square&logo=react&logoColor=61DAFB)
-![Expo](https://img.shields.io/badge/Expo_53-000020?style=flat-square&logo=expo&logoColor=white)
+![React Native](https://img.shields.io/badge/React_Native_0.88-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![Expo](https://img.shields.io/badge/Expo_SDK_58-000020?style=flat-square&logo=expo&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=flat-square&logo=typescript&logoColor=white)
-![Reanimated](https://img.shields.io/badge/Reanimated-6E44FF?style=flat-square)
+![Reanimated](https://img.shields.io/badge/Reanimated_4-6E44FF?style=flat-square)
 
 ## 📱 Preview
 
-<p float="left">
-  <img src="https://github.com/user-attachments/assets/12699a43-9462-4c6b-a700-12a3a494b9b6" width="200" />
-  <img src="https://github.com/user-attachments/assets/f5d3dde5-bfbd-4d21-8bef-d6c29a2b4ce3" width="200" />
-  <img src="https://github.com/user-attachments/assets/b61885d1-40ac-4907-93dc-8cf08551592c" width="200" />
-  <img src="https://github.com/user-attachments/assets/600a7c5e-9b4b-454b-8803-d039ebd88bff" width="200" />
-  <img src="https://github.com/user-attachments/assets/a7dd84b9-070b-4c36-8483-f04a8a97b9f9" width="200" />
+<p align="center">
+  <img src="docs/demo.gif" width="280" alt="Walkthrough: welcome, browsing destinations, booking for two travelers, searching and favorites" />
 </p>
 
-**Demo video:**
-
-https://github.com/user-attachments/assets/ac85e064-dddd-4221-a03e-aac4c0eea530
+<p align="center">
+  <img src="docs/screenshots/01-welcome.jpg" width="160" alt="Welcome screen" />
+  <img src="docs/screenshots/02-home.jpg" width="160" alt="Home with destination cards and category chips" />
+  <img src="docs/screenshots/03-details.jpg" width="160" alt="Destination details with travelers and total price" />
+  <img src="docs/screenshots/04-search.jpg" width="160" alt="Search results for Switzerland" />
+  <img src="docs/screenshots/05-favorites.jpg" width="160" alt="Favorites screen" />
+</p>
 
 ## ✨ Features
 
-- 🗺️ Winter destinations with images, descriptions and ratings
-- 🔍 Category filters (ski, adventure, luxury and more)
+- 🗺️ 20 winter destinations with photos, descriptions, ratings and prices
+- 🏷️ Category chips built from the data (Skiing, Romantic, Luxury, Family and more)
+- 🎫 Booking flow: pick the number of travelers, see the total, confirm the booking
+- 🔍 Search by place, country or category, with an empty state
+- ❤️ Favorites saved on the device and listed in their own screen
 - 📅 Calendar to pick travel dates
-- ❤️ Favourites and a simulated travel history
-- ⚡ Scroll and entrance animations, cached images
-- 🧭 Tab navigation with Expo Router: Home, Search, Calendar, Profile
+- 🧭 Tabs with Expo Router: Home, Calendar, Search, Profile
 
 ## 🛠 Tech stack
 
-| Area         | Libraries                                                      |
-| ------------ | -------------------------------------------------------------- |
-| Framework    | React Native 0.79, Expo 53, Expo Router 5 (file-based routing) |
-| Language     | TypeScript                                                     |
-| Animation    | React Native Reanimated, React Native Animatable               |
-| UI           | React Native Calendars, Expo Google Fonts, vector icons        |
-| Monetisation | Google Mobile Ads (interstitial example)                       |
+| Area      | Libraries                                                                                 |
+| --------- | ----------------------------------------------------------------------------------------- |
+| Framework | React Native 0.88, React 19, Expo SDK 58, Expo Router (typed routes)                      |
+| Language  | TypeScript 6                                                                              |
+| UI        | Theme tokens, expo-image with blurhash placeholders, React Native Calendars, Merriweather |
+| State     | React context for favorites, AsyncStorage for persistence                                 |
+| Animation | React Native Reanimated 4, Animated API                                                   |
+| Tests     | Jest 30, React Native Testing Library 14                                                  |
+| CI        | GitHub Actions: lint, format, typecheck and tests on every push                           |
 
 ## 🧱 Project structure
 
 ```
 src/
 ├─ app/             # Screens (Expo Router)
-│  ├─ (tabs)/       # Home, Search, Calendar, Profile
+│  ├─ (tabs)/       # Home, Calendar, Search, Profile
+│  ├─ favorites.tsx # Pushed from the Profile
 │  ├─ welcome.tsx
-│  └─ _layout.tsx
-├─ components/      # Reusable UI: cards, lists, modals, rating, tabs
+│  └─ _layout.tsx   # Fonts, splash and the favorites provider
+├─ components/      # Cards, lists, grid, modal, rating, counter
+├─ hooks/           # useFavorites: provider, persistence and toggle
+├─ theme/           # Colors, typography, spacing and radius tokens
+├─ database/        # Static destination data and UI texts
 ├─ types/           # Shared types (Destination)
-├─ __tests__/       # Unit and component tests
-├─ database/        # Static destination data and texts
-└─ utils/           # Colors, routes, URLs and destination helpers
+├─ utils/           # Search, filters, prices, booking summary, routes
+└─ __tests__/       # Unit and component tests
 ```
 
 ## 🚀 Getting started
@@ -65,35 +71,38 @@ npm install
 npx expo start
 ```
 
-Open it in Expo Go, or in an iOS simulator / Android emulator.
+The app uses native modules (Google Mobile Ads), so it runs in a development build, not in Expo Go:
 
 ```bash
-npm test          # unit and component tests
-npm run lint      # ESLint (Expo config) + Prettier check with format:check
+npx expo run:ios      # or: npx expo run:android
+```
+
+```bash
+npm test              # unit and component tests
+npm run lint          # ESLint (Expo config)
+npm run format:check  # Prettier
 npm run typecheck
 ```
 
-## 📝 Notes
-
-A personal study project: all destinations and prices are mock data.
-
 ## 🧠 Technical decisions
 
-- **Expo Router** for file-based navigation with typed routes.
-- **Typed static data** (`src/database`) with pure helpers for filtering, search, prices and ratings, which keeps the screens thin and the logic unit-tested.
-- **expo-image with a disk cache** for the remote photos, replacing an unmaintained library whose cache never worked.
+- **Design tokens in `src/theme`**: screens use names like `colors.primary` and `spacing.lg`, never raw values, so a visual change happens in one file.
+- **Virtualized lists**: the Home carousel is a horizontal `FlatList` with snapping and `getItemLayout`; Search and Favorites share a two-column grid. Cards are memoized and the favorite toggle keeps a stable identity, so a tap re-renders one card.
+- **Blurhash placeholders**: each destination stores a 28-character blurhash, so the card shows a blurred preview while the photo loads, with no extra request. A test fails if a destination is missing one.
+- **One favorites state**: a provider at the root owns the favorites, loads them from AsyncStorage and saves after each change, so the Home hearts and the Favorites screen always agree.
+- **Typed static data** with pure helpers for search, filters, prices and the booking summary, which keeps the screens thin and the logic unit-tested.
 - **Accessibility labels** on interactive elements, which also make the component tests read like user actions.
 
 ## ⚠️ Known limitations
 
-- **No backend**: destinations and prices are static mock data, and "Buy now" only closes the modal.
-- **Favorites are kept in memory** and reset when the app restarts.
-- **The calendar is not connected to bookings**, and the profile options (favorites, history, settings) are display only.
-- **Ads use Google's test IDs in development**; the production ad unit is hardcoded.
+- **No backend**: destinations and prices are mock data, and a confirmed booking is not stored anywhere.
+- **The calendar is not connected to bookings**; Travel History and Settings show a "coming soon" notice.
+- **Ads**: there is an interstitial example (`ModalAd`) with Google's test IDs in development, but no screen shows it.
+- **Android** has not been checked on a device since the SDK 58 upgrade.
 
 ## 🔮 Roadmap
 
-- Persist favorites on the device
+- Travel History with the confirmed bookings
 - Connect the calendar to the booking flow
 - A small API for destinations and bookings
 
