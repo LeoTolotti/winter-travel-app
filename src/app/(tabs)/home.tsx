@@ -6,6 +6,7 @@ import ListDestinations from '@/components/ListDestinations';
 import { texts } from '@/database/texts';
 import { useState } from 'react';
 import { StyleSheet, View, ScrollView } from 'react-native';
+import { colors, fontSizes, spacing } from '@/theme';
 
 export default function Home() {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
@@ -20,10 +21,7 @@ export default function Home() {
               selectedCategory={selectedCategory}
               setSelectedCategory={setSelectedCategory}
             />
-            <ListDestinations
-              key={selectedCategory}
-              selectedCategory={selectedCategory}
-            />
+            <ListDestinations selectedCategory={selectedCategory} />
           </ScrollView>
         </DescriptionTab>
       </View>
@@ -35,7 +33,7 @@ const styles = StyleSheet.create({
   centered: {
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#fff',
+    backgroundColor: colors.background,
   },
   container: {
     flex: 1,
@@ -44,12 +42,12 @@ const styles = StyleSheet.create({
     position: 'relative',
   },
   containerScroll: {
-    marginTop: 10,
+    marginTop: spacing.md,
   },
 
   text: {
-    fontSize: 32,
+    fontSize: fontSizes.display,
     fontWeight: 'bold',
-    color: '#000',
+    color: colors.textStrong,
   },
 });

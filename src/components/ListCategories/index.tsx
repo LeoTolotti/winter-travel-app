@@ -1,7 +1,15 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { StyleSheet, Text, TouchableOpacity, ScrollView } from 'react-native';
 import { winterDestinations } from '@/database/destinations';
-import { Colors } from '@/utils/colors';
+import { colors, radius, spacing } from '@/theme';
+
+// The destination list is static, so the categories are computed once
+const categories = [
+  'All',
+  ...new Set(
+    winterDestinations.flatMap((destination) => destination.categories),
+  ),
+];
 
 interface Props {
   selectedCategory: string;
@@ -12,17 +20,6 @@ export default function ListCategories({
   selectedCategory,
   setSelectedCategory,
 }: Props) {
-  const [categories, setCategories] = useState<string[]>(['']);
-
-  useEffect(() => {
-    const allCategories = Array.from(
-      new Set(
-        winterDestinations.flatMap((destination) => destination.categories),
-      ),
-    );
-    setCategories(['All', ...allCategories]);
-  }, []);
-
   return (
     <ScrollView
       horizontal
@@ -55,21 +52,21 @@ export default function ListCategories({
 const styles = StyleSheet.create({
   containerScroll: {
     flexDirection: 'row',
-    gap: 10,
+    gap: spacing.md,
     alignItems: 'flex-start',
-    padding: 15,
+    padding: spacing.lg,
   },
   button: {
-    borderRadius: 8,
-    paddingVertical: 8,
-    paddingHorizontal: 14,
+    borderRadius: radius.sm,
+    paddingVertical: spacing.sm,
+    paddingHorizontal: spacing.md,
   },
   selectedButton: {},
   categoryText: {
-    color: '#000',
+    color: colors.shadow,
   },
   selectedText: {
-    color: Colors.background,
+    color: colors.backgroundDark,
     fontWeight: 900,
   },
 });

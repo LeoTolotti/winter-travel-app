@@ -1,6 +1,17 @@
-import { Colors } from '@/utils/colors';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Tabs } from 'expo-router';
+import type { ComponentProps } from 'react';
+import type { ColorValue } from 'react-native';
+import { colors, radius, spacing } from '@/theme';
+
+type IconName = ComponentProps<typeof Ionicons>['name'];
+
+// expo-router types the tab color as ColorValue, while Ionicons expects
+// string | OpaqueColorValue; the tab bar always passes a plain string
+const tabIcon = (name: IconName) =>
+  function TabIcon({ color, size }: { color: ColorValue; size: number }) {
+    return <Ionicons name={name} size={size} color={color as string} />;
+  };
 
 export default function TabsLayout() {
   return (
@@ -10,17 +21,17 @@ export default function TabsLayout() {
         tabBarShowLabel: false,
         tabBarStyle: {
           position: 'absolute',
-          margin: 15,
+          margin: spacing.lg,
           bottom: 20,
           elevation: 10,
-          backgroundColor: Colors.snow,
-          borderRadius: 30,
+          backgroundColor: colors.surface,
+          borderRadius: radius.xl,
           height: 60,
-          shadowColor: '#000',
+          shadowColor: colors.shadow,
           shadowOffset: { width: 0, height: 10 },
           shadowOpacity: 0.25,
           shadowRadius: 3.5,
-          paddingBottom: 5,
+          paddingBottom: spacing.xs,
         },
         tabBarIconStyle: {
           justifyContent: 'center',
@@ -29,41 +40,33 @@ export default function TabsLayout() {
           flex: 1,
         },
 
-        tabBarActiveTintColor: Colors.background,
-        tabBarInactiveTintColor: Colors.ice,
+        tabBarActiveTintColor: colors.backgroundDark,
+        tabBarInactiveTintColor: colors.inactive,
       }}
     >
       <Tabs.Screen
         name="home"
         options={{
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="home-sharp" size={size} color={color} />
-          ),
+          tabBarIcon: tabIcon('home-sharp'),
         }}
       />
 
       <Tabs.Screen
         name="calendar"
         options={{
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="calendar-sharp" size={size} color={color} />
-          ),
+          tabBarIcon: tabIcon('calendar-sharp'),
         }}
       />
       <Tabs.Screen
         name="search"
         options={{
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="search-sharp" size={size} color={color} />
-          ),
+          tabBarIcon: tabIcon('search-sharp'),
         }}
       />
       <Tabs.Screen
         name="profile"
         options={{
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="person-sharp" size={size} color={color} />
-          ),
+          tabBarIcon: tabIcon('person-sharp'),
         }}
       />
     </Tabs>

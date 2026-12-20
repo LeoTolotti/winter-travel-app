@@ -1,24 +1,33 @@
-import React, { useRef } from 'react';
+import React, { useEffect } from 'react';
 import {
   View,
   Text,
   StyleSheet,
   Pressable,
-  Image,
   Animated,
-  Dimensions,
+  useAnimatedValue,
+  useWindowDimensions,
 } from 'react-native';
-import { Colors } from '@/utils/colors';
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { Image } from 'expo-image';
+import { winterDestinations } from '@/database/destinations';
 import { URLs } from '@/utils/urls';
 import { Pages } from '@/utils/pages';
 import { texts } from '@/database/texts';
-
-const { width, height } = Dimensions.get('window');
-const borderRadiusTop = Math.min(width, height) * 0.15;
+import { colors, fontSizes, fonts, radius, spacing } from '@/theme';
 
 export default function Welcome() {
-  const scaleAnim = useRef(new Animated.Value(0.3)).current;
+  const scaleAnim = useAnimatedValue(0.3);
+  const window = useWindowDimensions();
+  const imageRadius = Math.min(window.width, window.height) * 0.15;
+
+  // Warm the disk cache with the first cards while the welcome screen is open
+  useEffect(() => {
+    Image.prefetch(
+      winterDestinations.slice(0, 4).map((d) => d.image),
+      'disk',
+    );
+  }, []);
 
   const handleHome = () => Pages.home();
 
@@ -34,24 +43,37 @@ export default function Welcome() {
   return (
     <View style={styles.container}>
       <Animated.View
-        style={[styles.boxImage, { transform: [{ scale: scaleAnim }] }]}
+        style={[
+          styles.boxImage,
+          { borderRadius: imageRadius, transform: [{ scale: scaleAnim }] },
+        ]}
       >
         <Image
-          style={styles.image}
+          style={[styles.image, { borderRadius: imageRadius - 6 }]}
           source={{
             uri: URLs.index.img,
           }}
           onLoadEnd={onLoadEnd}
-          resizeMode="cover"
+          contentFit="cover"
+          cachePolicy="disk"
         />
       </Animated.View>
 
       <View style={styles.boxText}>
         <Text style={styles.title}>{texts.en.travelWinter}</Text>
         <Text style={styles.text}>{texts.en.enjoyTravelDescription}</Text>
-        <Pressable style={styles.button} onPress={handleHome}>
+        <Pressable
+          style={styles.button}
+          onPress={handleHome}
+          accessibilityRole="button"
+          accessibilityLabel={texts.en.go}
+        >
           <Text style={styles.textButton}>{texts.en.go}</Text>
-          <Ionicons name="arrow-forward-outline" size={30} color="#9abce0" />
+          <Ionicons
+            name="arrow-forward-outline"
+            size={30}
+            color={colors.primarySoft}
+          />
         </Pressable>
       </View>
     </View>
@@ -63,47 +85,45 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   boxImage: {
-    backgroundColor: Colors.background,
+    backgroundColor: colors.backgroundDark,
     width: '100%',
     height: '60%',
-    borderRadius: borderRadiusTop,
     position: 'relative',
   },
 
   image: {
     flex: 1,
     width: '100%',
-    borderRadius: borderRadiusTop - 6,
   },
   boxText: {
     flex: 1,
-    padding: 36,
-    gap: 32,
+    padding: spacing.xxxl,
+    gap: spacing.xxxl,
   },
   title: {
-    fontFamily: 'Merriweather',
-    color: Colors.shadow,
-    fontSize: 32,
+    fontFamily: fonts.serif,
+    color: colors.text,
+    fontSize: fontSizes.display,
   },
   text: {
-    fontFamily: 'Merriweather',
-    color: Colors.shadow,
-    fontSize: 16,
+    fontFamily: fonts.serif,
+    color: colors.text,
+    fontSize: fontSizes.md,
     lineHeight: 24,
   },
   button: {
-    backgroundColor: Colors.buttonSecondary,
-    paddingHorizontal: 16,
-    paddingVertical: 10,
+    backgroundColor: colors.primary,
+    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.md,
     alignSelf: 'flex-start',
-    borderRadius: 8,
+    borderRadius: radius.sm,
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    gap: 10,
+    gap: spacing.md,
   },
   textButton: {
-    color: Colors.snow,
-    fontSize: 20,
+    color: colors.textOnDark,
+    fontSize: fontSizes.xl,
   },
 });

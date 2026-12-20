@@ -1,5 +1,6 @@
 import { FocusAnimatedView } from '@/components/FocusAnimatedView';
 import {
+  Alert,
   StyleSheet,
   View,
   Text,
@@ -12,9 +13,21 @@ import { URLs } from '@/utils/urls';
 import { Pages } from '@/utils/pages';
 import { useState } from 'react';
 import { texts } from '@/database/texts';
+import { colors, fontSizes, radius, spacing } from '@/theme';
 
 export default function Profile() {
-  const handleExit = () => Pages.index();
+  const showComingSoon = () =>
+    Alert.alert(texts.en.comingSoonTitle, texts.en.comingSoonMessage);
+
+  const handleExit = () =>
+    Alert.alert(texts.en.logoutTitle, texts.en.logoutMessage, [
+      { text: texts.en.cancel, style: 'cancel' },
+      {
+        text: texts.en.logout,
+        style: 'destructive',
+        onPress: () => Pages.index(),
+      },
+    ]);
   const [user] = useState({
     name: 'Isabela Martins',
     email: 'isabela.martins@email.com',
@@ -30,24 +43,48 @@ export default function Profile() {
         </View>
 
         <View style={styles.section}>
-          <TouchableOpacity style={styles.option}>
-            <Ionicons name="heart-outline" size={22} color="#333" />
+          <TouchableOpacity
+            style={styles.option}
+            onPress={Pages.favorites}
+            accessibilityRole="button"
+            accessibilityLabel={texts.en.favorites}
+          >
+            <Ionicons name="heart-outline" size={22} color={colors.textBody} />
             <Text style={styles.optionText}>{texts.en.favorites}</Text>
           </TouchableOpacity>
 
-          <TouchableOpacity style={styles.option}>
-            <Ionicons name="time-outline" size={22} color="#333" />
+          <TouchableOpacity
+            style={styles.option}
+            onPress={showComingSoon}
+            accessibilityRole="button"
+            accessibilityLabel={texts.en.travelHistory}
+          >
+            <Ionicons name="time-outline" size={22} color={colors.textBody} />
             <Text style={styles.optionText}>{texts.en.travelHistory}</Text>
           </TouchableOpacity>
 
-          <TouchableOpacity style={styles.option}>
-            <Ionicons name="settings-outline" size={22} color="#333" />
+          <TouchableOpacity
+            style={styles.option}
+            onPress={showComingSoon}
+            accessibilityRole="button"
+            accessibilityLabel={texts.en.settings}
+          >
+            <Ionicons
+              name="settings-outline"
+              size={22}
+              color={colors.textBody}
+            />
             <Text style={styles.optionText}>{texts.en.settings}</Text>
           </TouchableOpacity>
 
-          <TouchableOpacity style={styles.option} onPress={handleExit}>
-            <Ionicons name="log-out-outline" size={22} color="#e53935" />
-            <Text style={[styles.optionText, { color: '#e53935' }]}>
+          <TouchableOpacity
+            style={styles.option}
+            onPress={handleExit}
+            accessibilityRole="button"
+            accessibilityLabel={texts.en.logout}
+          >
+            <Ionicons name="log-out-outline" size={22} color={colors.danger} />
+            <Text style={[styles.optionText, { color: colors.danger }]}>
               {texts.en.logout}
             </Text>
           </TouchableOpacity>
@@ -60,47 +97,47 @@ export default function Profile() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: colors.background,
   },
   scroll: {
-    padding: 24,
+    padding: spacing.xxl,
     alignItems: 'center',
     justifyContent: 'center',
     flex: 1,
   },
   avatarContainer: {
     alignItems: 'center',
-    marginBottom: 32,
+    marginBottom: spacing.xxxl,
   },
   avatar: {
     width: 100,
     height: 100,
     borderRadius: 50,
-    marginBottom: 12,
+    marginBottom: spacing.md,
   },
   name: {
-    fontSize: 22,
+    fontSize: fontSizes.xxl,
     fontWeight: 'bold',
   },
   email: {
-    fontSize: 14,
-    color: '#777',
+    fontSize: fontSizes.sm,
+    color: colors.textMuted,
   },
   section: {
     width: '100%',
-    gap: 16,
+    gap: spacing.lg,
   },
   option: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
-    padding: 16,
-    backgroundColor: '#f4f4f4',
-    borderRadius: 10,
+    gap: spacing.md,
+    padding: spacing.lg,
+    backgroundColor: colors.surfaceMuted,
+    borderRadius: radius.sm,
   },
   optionText: {
-    fontSize: 16,
+    fontSize: fontSizes.md,
     fontWeight: '500',
-    color: '#333',
+    color: colors.textBody,
   },
 });

@@ -9,3 +9,7 @@ jest.mock('@expo/vector-icons/Ionicons', () => {
   const Ionicons = ({ name }) => <Text>{name}</Text>;
   return Ionicons;
 });
+
+jest.mock('@react-native-async-storage/async-storage', () =>
+  require('@react-native-async-storage/async-storage/jest/async-storage-mock'),
+);

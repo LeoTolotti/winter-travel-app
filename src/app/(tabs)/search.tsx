@@ -1,5 +1,5 @@
-import CardLocations from '@/components/CardLocations';
 import DescriptionTab from '@/components/DescriptionTab';
+import DestinationGrid from '@/components/DestinationGrid';
 import { FocusAnimatedView } from '@/components/FocusAnimatedView';
 import HeaderTabs from '@/components/HeaderTabs';
 import ModalSelected from '@/components/ModalSelected';
@@ -7,31 +7,37 @@ import { winterDestinations } from '@/database/destinations';
 import { texts } from '@/database/texts';
 import type { Destination } from '@/types/destination';
 import { searchDestinations } from '@/utils/destination';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useFocusEffect } from 'expo-router';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import {
   StyleSheet,
-  View,
-  ScrollView,
   TextInput,
-  Dimensions,
+  type TextInputInstance,
+  View,
 } from 'react-native';
-const { width: screenWidth } = Dimensions.get('window');
+import { colors, fontSizes, radius, spacing } from '@/theme';
+
+// Room for the floating tab bar
+const TAB_BAR_SPACE = 120;
 
 export default function Search() {
   const [searchText, setSearchText] = useState('');
-  const inputRef = useRef<TextInput>(null);
+  const inputRef = useRef<TextInputInstance>(null);
+  const [selectedDestination, setSelectedDestination] =
+    useState<Destination | null>(null);
 
-  useEffect(() => {
-    inputRef.current?.focus();
-  }, []);
+  // Focus the field each time the tab opens, after the screen transition
+  useFocusEffect(
+    useCallback(() => {
+      const timer = setTimeout(() => inputRef.current?.focus(), 350);
+      return () => clearTimeout(timer);
+    }, []),
+  );
 
   const filteredData = useMemo(
     () => searchDestinations(winterDestinations, searchText),
     [searchText],
   );
-
-  const [selectedDestination, setSelectedDestination] =
-    useState<Destination | null>(null);
 
   return (
     <FocusAnimatedView style={styles.centered}>
@@ -41,24 +47,21 @@ export default function Search() {
           <DescriptionTab>
             <View style={styles.content}>
               <TextInput
+                ref={inputRef}
                 placeholder={texts.en.searchPlaceholder}
+                placeholderTextColor={colors.placeholder}
                 style={styles.input}
                 value={searchText}
                 onChangeText={setSearchText}
+                autoCorrect={false}
+                returnKeyType="search"
               />
-              <ScrollView
-                contentContainerStyle={styles.containerScroll}
-                showsVerticalScrollIndicator={false}
-                keyboardShouldPersistTaps="handled"
-              >
-                {filteredData.map((item) => (
-                  <CardLocations
-                    destiny={item}
-                    openModal={setSelectedDestination}
-                    key={item.id}
-                  />
-                ))}
-              </ScrollView>
+              <DestinationGrid
+                destinations={filteredData}
+                onSelect={setSelectedDestination}
+                emptyText={texts.en.noResults}
+                bottomInset={TAB_BAR_SPACE}
+              />
             </View>
           </DescriptionTab>
         </View>
@@ -76,37 +79,28 @@ const styles = StyleSheet.create({
   centered: {
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#fff',
+    backgroundColor: colors.background,
   },
   container: {
     flex: 1,
+    width: '100%',
     justifyContent: 'center',
     alignItems: 'center',
-    position: 'relative',
   },
   content: {
-    marginTop: 10,
-    width: screenWidth,
-    padding: 15,
-  },
-  containerScroll: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'space-between',
-    paddingBottom: 200,
-  },
-
-  text: {
-    fontSize: 32,
-    fontWeight: 'bold',
-    color: '#000',
+    flex: 1,
+    width: '100%',
+    marginTop: spacing.md,
+    paddingHorizontal: spacing.lg,
   },
   input: {
-    height: 40,
-    borderColor: '#999',
+    height: 44,
+    borderColor: colors.placeholder,
     borderWidth: 1,
-    borderRadius: 8,
-    paddingHorizontal: 12,
-    marginVertical: 12,
+    borderRadius: radius.sm,
+    paddingHorizontal: spacing.md,
+    marginVertical: spacing.md,
+    color: colors.textBody,
+    fontSize: fontSizes.md,
   },
 });

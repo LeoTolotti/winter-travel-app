@@ -1,8 +1,10 @@
-import { useMemo, useState } from 'react';
-import { ScrollView, StyleSheet } from 'react-native';
-import DestinationCard from '@/components/DestinationCard';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { FlatList, StyleSheet, useWindowDimensions } from 'react-native';
+import DestinationCard, { cardSize } from '@/components/DestinationCard';
 import ModalSelected from '@/components/ModalSelected';
 import { winterDestinations } from '@/database/destinations';
+import { useFavorites } from '@/hooks/useFavorites';
+import { spacing } from '@/theme';
 import type { Destination } from '@/types/destination';
 import { filterByCategory } from '@/utils/destination';
 
@@ -16,48 +18,66 @@ export default function ListDestinations({
   destinations = winterDestinations,
 }: Props) {
   const [selected, setSelected] = useState<Destination | null>(null);
-  const [favorites, setFavorites] = useState<number[]>([]);
+  const { isFavorite, toggleFavorite } = useFavorites();
+  const listRef = useRef<FlatList<Destination>>(null);
+  const window = useWindowDimensions();
+  const { width } = cardSize(window);
+  const itemLength = width + spacing.lg;
 
   const visible = useMemo(
     () => filterByCategory(destinations, selectedCategory),
     [destinations, selectedCategory],
   );
 
-  const toggleFavorite = (id: number) => {
-    setFavorites((prev) =>
-      prev.includes(id) ? prev.filter((fav) => fav !== id) : [...prev, id],
-    );
-  };
+  // Back to the first card when the category changes, without remounting
+  useEffect(() => {
+    listRef.current?.scrollToOffset({ offset: 0, animated: false });
+  }, [selectedCategory]);
+
+  const getItemLayout = useCallback(
+    (_: unknown, index: number) => ({
+      length: itemLength,
+      offset: itemLength * index,
+      index,
+    }),
+    [itemLength],
+  );
 
   return (
-    <ScrollView
-      horizontal
-      showsHorizontalScrollIndicator={false}
-      contentContainerStyle={styles.container}
-      decelerationRate="fast"
-    >
-      {visible.map((destination) => (
-        <DestinationCard
-          key={destination.id}
-          destination={destination}
-          isFavorite={favorites.includes(destination.id)}
-          onPress={() => setSelected(destination)}
-          onToggleFavorite={() => toggleFavorite(destination.id)}
-        />
-      ))}
+    <>
+      <FlatList
+        ref={listRef}
+        data={visible}
+        keyExtractor={(item) => String(item.id)}
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={styles.container}
+        snapToInterval={itemLength}
+        decelerationRate="fast"
+        getItemLayout={getItemLayout}
+        initialNumToRender={3}
+        windowSize={5}
+        renderItem={({ item }) => (
+          <DestinationCard
+            destination={item}
+            isFavorite={isFavorite(item.id)}
+            onPress={setSelected}
+            onToggleFavorite={toggleFavorite}
+          />
+        )}
+      />
       <ModalSelected
         selectedDestination={selected}
         onClose={() => setSelected(null)}
       />
-    </ScrollView>
+    </>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    flexDirection: 'row',
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-    gap: 16,
+    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.md,
+    gap: spacing.lg,
   },
 });

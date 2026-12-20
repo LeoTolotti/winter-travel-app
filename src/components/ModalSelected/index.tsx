@@ -1,24 +1,23 @@
 import StarRating from '@/components/StarRating';
 import { Ionicons } from '@expo/vector-icons';
 import {
-  Dimensions,
+  Alert,
   Modal,
   StyleSheet,
   Text,
   TouchableOpacity,
+  useWindowDimensions,
   View,
 } from 'react-native';
 
-import { Colors } from '@/utils/colors';
 import CounterButton from '@/components/CounterButton';
 import { useState } from 'react';
 import CachedImage from '@/components/CachedImage';
 import { texts } from '@/database/texts';
 import type { Destination } from '@/types/destination';
 import { formatPrice, splitName } from '@/utils/destination';
-
-const { width: screenWidth, height: screenHeight } = Dimensions.get('window');
-const borderRadiusTop = Math.min(screenWidth, screenHeight) * 0.15;
+import { bookingSummary } from '@/utils/booking';
+import { colors, fontSizes, radius, spacing } from '@/theme';
 
 interface Props {
   /** The modal is open while a destination is selected */
@@ -28,10 +27,33 @@ interface Props {
 
 export default function ModalSelected({ selectedDestination, onClose }: Props) {
   const [travelers, setTravelers] = useState(1);
+  const window = useWindowDimensions();
+  const sheetRadius = Math.min(window.width, window.height) * 0.15;
 
   const close = () => {
     setTravelers(1);
     onClose();
+  };
+
+  const buy = () => {
+    if (!selectedDestination) return;
+    Alert.alert(
+      texts.en.confirmBookingTitle,
+      bookingSummary(selectedDestination, travelers),
+      [
+        { text: texts.en.cancel, style: 'cancel' },
+        {
+          text: texts.en.confirm,
+          onPress: () => {
+            close();
+            Alert.alert(
+              texts.en.bookingConfirmedTitle,
+              texts.en.bookingConfirmedMessage,
+            );
+          },
+        },
+      ],
+    );
   };
 
   return (
@@ -48,16 +70,22 @@ export default function ModalSelected({ selectedDestination, onClose }: Props) {
           accessibilityRole="button"
           accessibilityLabel="Close"
         >
-          <Ionicons name="close" size={32} color="#000" />
+          <Ionicons name="close" size={32} color={colors.textStrong} />
         </TouchableOpacity>
         {selectedDestination && (
           <>
             <CachedImage
               uri={selectedDestination.image}
-              style={styles.modalImage}
+              blurhash={selectedDestination.blurhash}
+              style={[styles.modalImage, { height: window.height * 0.5 }]}
             />
 
-            <View style={styles.container}>
+            <View
+              style={[
+                styles.container,
+                { height: window.height * 0.6, borderRadius: sheetRadius },
+              ]}
+            >
               <View style={styles.boxDescription}>
                 <View>
                   <Text style={styles.modalTitle}>
@@ -100,7 +128,7 @@ export default function ModalSelected({ selectedDestination, onClose }: Props) {
                   {formatPrice(selectedDestination.price * travelers)}
                 </Text>
                 <TouchableOpacity
-                  onPress={close}
+                  onPress={buy}
                   style={styles.buyButton}
                   accessibilityRole="button"
                 >
@@ -118,65 +146,62 @@ export default function ModalSelected({ selectedDestination, onClose }: Props) {
 const styles = StyleSheet.create({
   modalContainer: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: colors.background,
     alignItems: 'center',
     position: 'relative',
   },
   container: {
-    height: screenHeight * 0.6,
     position: 'absolute',
     bottom: 0,
     zIndex: 2,
-    backgroundColor: Colors.snow,
-    borderRadius: borderRadiusTop,
-    padding: 30,
+    backgroundColor: colors.surface,
+    padding: spacing.xxxl,
   },
   modalImage: {
     width: '100%',
-    height: screenHeight * 0.5,
     zIndex: 1,
   },
   boxCount: {
     flexDirection: 'row',
     justifyContent: 'flex-start',
     alignItems: 'center',
-    gap: 20,
+    gap: spacing.xl,
   },
   boxBuy: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    gap: 20,
-    paddingBottom: 20,
+    gap: spacing.xl,
+    paddingBottom: spacing.xl,
   },
   boxDescription: {
     flex: 1,
-    gap: 20,
+    gap: spacing.xl,
   },
   modalTitle: {
-    fontSize: 24,
+    fontSize: fontSizes.xxl,
     fontWeight: '700',
   },
   textButton: {
-    fontSize: 16,
+    fontSize: fontSizes.md,
     fontWeight: '700',
-    color: Colors.snow,
+    color: colors.surface,
   },
   modalText: {
-    fontSize: 16,
+    fontSize: fontSizes.md,
     fontWeight: '500',
   },
   buyButton: {
-    backgroundColor: Colors.buttonSecondary,
-    padding: 20,
-    borderRadius: 20,
+    backgroundColor: colors.primary,
+    padding: spacing.xl,
+    borderRadius: radius.lg,
   },
   closeButton: {
     position: 'absolute',
     top: 40,
     right: 20,
     zIndex: 10,
-    borderRadius: 999,
-    backgroundColor: Colors.snow,
+    borderRadius: radius.full,
+    backgroundColor: colors.surface,
   },
 });
