@@ -108,7 +108,19 @@ npm run typecheck
 
 ## 📷 Photo credits
 
-Destination photos come from [Pexels](https://www.pexels.com) and [Unsplash](https://unsplash.com) under their free licenses. The Gstaad photo is by [Ronnie Schmutz](https://unsplash.com/photos/a89K4YbINP8) on Unsplash.
+Destination photos come from [Pexels](https://www.pexels.com) and [Unsplash](https://unsplash.com) under their free licenses, each checked against the place it shows. Unsplash photos by:
+
+| Destination | Photographer                                                 |
+| ----------- | ------------------------------------------------------------ |
+| Zermatt     | [Franck Ridel](https://unsplash.com/photos/VXZy1mljRfk)      |
+| Niseko      | [Catriona Palo](https://unsplash.com/photos/z3vZramK67A)     |
+| Aspen       | [Chase Baker](https://unsplash.com/photos/7k2C3Ad7bFU)       |
+| Bariloche   | [Delfina Iacub](https://unsplash.com/photos/zsgJdHDP4IE)     |
+| Queenstown  | [Stephen Gong](https://unsplash.com/photos/mgook43bEVw)      |
+| Whistler    | [Axel García](https://unsplash.com/photos/80XO2RGg3-o)       |
+| Sapporo     | [@20chenglm4](https://unsplash.com/photos/YGYfZyGnrJ8)       |
+| Gstaad      | [Ronnie Schmutz](https://unsplash.com/photos/a89K4YbINP8)    |
+| Ruka        | [Henniina Salomäki](https://unsplash.com/photos/HceE_AJ7GoE) |
 
 ## 📄 License
 
