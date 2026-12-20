@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React from 'react';
 import {
   View,
   Text,
@@ -7,6 +7,7 @@ import {
   Image,
   Animated,
   Dimensions,
+  useAnimatedValue,
 } from 'react-native';
 import { Colors } from '@/utils/colors';
 import Ionicons from '@expo/vector-icons/Ionicons';
@@ -18,7 +19,7 @@ const { width, height } = Dimensions.get('window');
 const borderRadiusTop = Math.min(width, height) * 0.15;
 
 export default function Welcome() {
-  const scaleAnim = useRef(new Animated.Value(0.3)).current;
+  const scaleAnim = useAnimatedValue(0.3);
 
   const handleHome = () => Pages.home();
 

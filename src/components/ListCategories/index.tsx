@@ -1,7 +1,15 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { StyleSheet, Text, TouchableOpacity, ScrollView } from 'react-native';
 import { winterDestinations } from '@/database/destinations';
 import { Colors } from '@/utils/colors';
+
+// The destination list is static, so the categories are computed once
+const categories = [
+  'All',
+  ...new Set(
+    winterDestinations.flatMap((destination) => destination.categories),
+  ),
+];
 
 interface Props {
   selectedCategory: string;
@@ -12,17 +20,6 @@ export default function ListCategories({
   selectedCategory,
   setSelectedCategory,
 }: Props) {
-  const [categories, setCategories] = useState<string[]>(['']);
-
-  useEffect(() => {
-    const allCategories = Array.from(
-      new Set(
-        winterDestinations.flatMap((destination) => destination.categories),
-      ),
-    );
-    setCategories(['All', ...allCategories]);
-  }, []);
-
   return (
     <ScrollView
       horizontal
