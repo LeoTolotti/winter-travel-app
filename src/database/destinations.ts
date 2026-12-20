@@ -235,8 +235,8 @@ export const winterDestinations: Destination[] = [
     days: 5,
     categories: ['Luxury', 'Romantic'],
     image:
-      'https://images.pexels.com/photos/14187938/pexels-photo-14187938.jpeg?auto=compress&cs=tinysrgb&w=800',
-    blurhash: 'LA4x+NtBW9f*E=S,W8bKtWo$s.a{',
+      'https://images.unsplash.com/photo-1642929775672-c24d399deda1?auto=format&fit=crop&w=800&q=80',
+    blurhash: 'LUH{yt%NR-%gPEM{RjR+W@xZxaay',
     favorite: false,
   },
   {

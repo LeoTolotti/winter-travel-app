@@ -106,6 +106,10 @@ npm run typecheck
 - Connect the calendar to the booking flow
 - A small API for destinations and bookings
 
+## 📷 Photo credits
+
+Destination photos come from [Pexels](https://www.pexels.com) and [Unsplash](https://unsplash.com) under their free licenses. The Gstaad photo is by [Ronnie Schmutz](https://unsplash.com/photos/a89K4YbINP8) on Unsplash.
+
 ## 📄 License
 
 MIT. See [LICENSE](LICENSE).
