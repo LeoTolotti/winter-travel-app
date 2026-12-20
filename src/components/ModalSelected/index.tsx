@@ -1,6 +1,7 @@
 import StarRating from '@/components/StarRating';
 import { Ionicons } from '@expo/vector-icons';
 import {
+  Alert,
   Modal,
   StyleSheet,
   Text,
@@ -15,6 +16,7 @@ import CachedImage from '@/components/CachedImage';
 import { texts } from '@/database/texts';
 import type { Destination } from '@/types/destination';
 import { formatPrice, splitName } from '@/utils/destination';
+import { bookingSummary } from '@/utils/booking';
 import { colors, fontSizes, radius, spacing } from '@/theme';
 
 interface Props {
@@ -31,6 +33,27 @@ export default function ModalSelected({ selectedDestination, onClose }: Props) {
   const close = () => {
     setTravelers(1);
     onClose();
+  };
+
+  const buy = () => {
+    if (!selectedDestination) return;
+    Alert.alert(
+      texts.en.confirmBookingTitle,
+      bookingSummary(selectedDestination, travelers),
+      [
+        { text: texts.en.cancel, style: 'cancel' },
+        {
+          text: texts.en.confirm,
+          onPress: () => {
+            close();
+            Alert.alert(
+              texts.en.bookingConfirmedTitle,
+              texts.en.bookingConfirmedMessage,
+            );
+          },
+        },
+      ],
+    );
   };
 
   return (
@@ -105,7 +128,7 @@ export default function ModalSelected({ selectedDestination, onClose }: Props) {
                   {formatPrice(selectedDestination.price * travelers)}
                 </Text>
                 <TouchableOpacity
-                  onPress={close}
+                  onPress={buy}
                   style={styles.buyButton}
                   accessibilityRole="button"
                 >

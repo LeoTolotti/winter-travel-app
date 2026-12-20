@@ -1,6 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { useState } from 'react';
+import { Alert, type AlertButton } from 'react-native';
 import CounterButton from '@/components/CounterButton';
 import ListDestinations from '@/components/ListDestinations';
 import ModalSelected from '@/components/ModalSelected';
@@ -115,6 +116,31 @@ describe('ModalSelected', () => {
     await fireEvent.press(screen.getByLabelText('Increase travelers'));
     expect(screen.getByLabelText('Total price')).toHaveTextContent('$9,600');
     expect(screen.getByText(/days/)).toBeOnTheScreen();
+  });
+
+  it('asks for confirmation before booking and closes after it', async () => {
+    const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
+    const onClose = jest.fn();
+    await render(
+      <ModalSelected selectedDestination={destination} onClose={onClose} />,
+    );
+
+    await fireEvent.press(screen.getByText('Buy now'));
+    expect(onClose).not.toHaveBeenCalled();
+    const [title, message, buttons] = alert.mock.calls[0];
+    expect(title).toBe('Confirm booking');
+    expect(message).toContain('Total: $4,800');
+
+    const confirm = (buttons as AlertButton[]).find(
+      (b) => b.text === 'Confirm',
+    );
+    confirm?.onPress?.();
+    expect(onClose).toHaveBeenCalledTimes(1);
+    expect(alert).toHaveBeenLastCalledWith(
+      'Booking confirmed',
+      expect.any(String),
+    );
+    alert.mockRestore();
   });
 
   it('closes from the close button', async () => {
