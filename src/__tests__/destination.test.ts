@@ -48,3 +48,15 @@ describe('destination helpers', () => {
     expect(starCounts(rating)).toEqual(expected);
   });
 });
+
+describe('destination data', () => {
+  it('has a blurhash preview for every image', () => {
+    // 4x3 components encode to 28 characters
+    winterDestinations.forEach((d) => expect(d.blurhash).toHaveLength(28));
+  });
+
+  it('uses unique ids', () => {
+    const ids = winterDestinations.map((d) => d.id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+});

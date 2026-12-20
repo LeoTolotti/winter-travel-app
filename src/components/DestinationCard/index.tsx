@@ -1,41 +1,55 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { memo } from 'react';
 import {
-  Dimensions,
   StyleSheet,
   Text,
   TouchableOpacity,
+  useWindowDimensions,
   View,
 } from 'react-native';
 import CachedImage from '@/components/CachedImage';
 import StarRating from '@/components/StarRating';
+import { colors, fontSizes, radius, spacing } from '@/theme';
 import type { Destination } from '@/types/destination';
-import { colors, fontSizes } from '@/theme';
 
-const { width: screenWidth, height: screenHeight } = Dimensions.get('window');
+/** Card size for a window; ListDestinations uses it to lay out and snap */
+export function cardSize(window: { width: number; height: number }) {
+  return { width: window.width * 0.9, height: window.height * 0.65 };
+}
 
 interface Props {
   destination: Destination;
   isFavorite: boolean;
-  onPress: () => void;
-  onToggleFavorite: () => void;
+  onPress: (destination: Destination) => void;
+  onToggleFavorite: (id: number) => void;
 }
 
-export default function DestinationCard({
+function DestinationCard({
   destination,
   isFavorite,
   onPress,
   onToggleFavorite,
 }: Props) {
+  const size = cardSize(useWindowDimensions());
+
   return (
-    <TouchableOpacity activeOpacity={0.8} style={styles.card} onPress={onPress}>
-      <CachedImage uri={destination.image} style={styles.image} />
+    <TouchableOpacity
+      activeOpacity={0.8}
+      style={[styles.card, size]}
+      onPress={() => onPress(destination)}
+    >
+      <CachedImage
+        uri={destination.image}
+        blurhash={destination.blurhash}
+        style={styles.image}
+      />
       <View style={styles.overlay}>
         <View>
           <Text style={styles.name}>{destination.name}</Text>
           <StarRating rating={destination.rating} />
         </View>
         <TouchableOpacity
-          onPress={onToggleFavorite}
+          onPress={() => onToggleFavorite(destination.id)}
           style={styles.favorite}
           accessibilityRole="button"
           accessibilityLabel={
@@ -55,11 +69,12 @@ export default function DestinationCard({
   );
 }
 
+// Re-renders only when its own destination or favorite state changes
+export default memo(DestinationCard);
+
 const styles = StyleSheet.create({
   card: {
-    width: screenWidth * 0.9,
-    height: screenHeight * 0.65,
-    borderRadius: 16,
+    borderRadius: radius.md,
     overflow: 'hidden',
     backgroundColor: colors.imagePlaceholder,
   },
@@ -73,8 +88,8 @@ const styles = StyleSheet.create({
     position: 'absolute',
     bottom: 0,
     width: '100%',
-    padding: 20,
-    borderRadius: 16,
+    padding: spacing.xl,
+    borderRadius: radius.md,
     backgroundColor: colors.scrim,
   },
   name: {
@@ -86,6 +101,6 @@ const styles = StyleSheet.create({
     textShadowRadius: 4,
   },
   favorite: {
-    padding: 8,
+    padding: spacing.sm,
   },
 });

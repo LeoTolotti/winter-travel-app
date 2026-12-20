@@ -2,7 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { Tabs } from 'expo-router';
 import type { ComponentProps } from 'react';
 import type { ColorValue } from 'react-native';
-import { colors } from '@/theme';
+import { colors, radius, spacing } from '@/theme';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
 
@@ -21,17 +21,17 @@ export default function TabsLayout() {
         tabBarShowLabel: false,
         tabBarStyle: {
           position: 'absolute',
-          margin: 15,
+          margin: spacing.lg,
           bottom: 20,
           elevation: 10,
           backgroundColor: colors.surface,
-          borderRadius: 30,
+          borderRadius: radius.xl,
           height: 60,
           shadowColor: colors.shadow,
           shadowOffset: { width: 0, height: 10 },
           shadowOpacity: 0.25,
           shadowRadius: 3.5,
-          paddingBottom: 5,
+          paddingBottom: spacing.xs,
         },
         tabBarIconStyle: {
           justifyContent: 'center',

@@ -1,7 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, TouchableOpacity, ScrollView } from 'react-native';
 import { winterDestinations } from '@/database/destinations';
-import { colors } from '@/theme';
+import { colors, radius, spacing } from '@/theme';
 
 // The destination list is static, so the categories are computed once
 const categories = [
@@ -52,14 +52,14 @@ export default function ListCategories({
 const styles = StyleSheet.create({
   containerScroll: {
     flexDirection: 'row',
-    gap: 10,
+    gap: spacing.md,
     alignItems: 'flex-start',
-    padding: 15,
+    padding: spacing.lg,
   },
   button: {
-    borderRadius: 8,
-    paddingVertical: 8,
-    paddingHorizontal: 14,
+    borderRadius: radius.sm,
+    paddingVertical: spacing.sm,
+    paddingHorizontal: spacing.md,
   },
   selectedButton: {},
   categoryText: {

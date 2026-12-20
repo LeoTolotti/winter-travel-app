@@ -10,5 +10,7 @@ export interface Destination {
   days: number;
   categories: string[];
   image: string;
+  /** Blurred preview of the image, shown while it loads */
+  blurhash?: string;
   favorite: boolean;
 }
