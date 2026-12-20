@@ -9,6 +9,7 @@ import {
 import CachedImage from '@/components/CachedImage';
 import StarRating from '@/components/StarRating';
 import type { Destination } from '@/types/destination';
+import { colors, fontSizes } from '@/theme';
 
 const { width: screenWidth, height: screenHeight } = Dimensions.get('window');
 
@@ -46,7 +47,7 @@ export default function DestinationCard({
           <Ionicons
             name={isFavorite ? 'heart' : 'heart-outline'}
             size={24}
-            color="#fff"
+            color={colors.textOnImage}
           />
         </TouchableOpacity>
       </View>
@@ -60,7 +61,7 @@ const styles = StyleSheet.create({
     height: screenHeight * 0.65,
     borderRadius: 16,
     overflow: 'hidden',
-    backgroundColor: '#f2f2f2',
+    backgroundColor: colors.imagePlaceholder,
   },
   image: {
     width: '100%',
@@ -74,13 +75,13 @@ const styles = StyleSheet.create({
     width: '100%',
     padding: 20,
     borderRadius: 16,
-    backgroundColor: 'rgba(0,0,0,0.4)',
+    backgroundColor: colors.scrim,
   },
   name: {
-    color: '#fff',
-    fontSize: 18,
+    color: colors.textOnImage,
+    fontSize: fontSizes.lg,
     fontWeight: '600',
-    textShadowColor: 'rgba(0,0,0,0.6)',
+    textShadowColor: colors.textShadow,
     textShadowOffset: { width: 0, height: 1 },
     textShadowRadius: 4,
   },

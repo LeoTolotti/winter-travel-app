@@ -2,6 +2,7 @@ import React from 'react';
 import { View, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { starCounts } from '@/utils/destination';
+import { colors } from '@/theme';
 
 interface StarRatingProps {
   /** 0 to 5, e.g. 3.5 */
@@ -13,7 +14,7 @@ interface StarRatingProps {
 export default function StarRating({
   rating,
   size = 20,
-  color = '#FFD700',
+  color = colors.rating,
 }: StarRatingProps) {
   const { full, half, empty } = starCounts(rating);
 

@@ -4,6 +4,7 @@ import HeaderTabs from '@/components/HeaderTabs';
 import { CalendarList } from 'react-native-calendars';
 import { StyleSheet, View } from 'react-native';
 import { texts } from '@/database/texts';
+import { colors } from '@/theme';
 
 export default function CalendarScreen() {
   return (
@@ -18,9 +19,9 @@ export default function CalendarScreen() {
             showScrollIndicator={false}
             hideExtraDays={true}
             theme={{
-              selectedDayBackgroundColor: '#007AFF',
-              todayTextColor: '#007AFF',
-              arrowColor: '#007AFF',
+              selectedDayBackgroundColor: colors.primary,
+              todayTextColor: colors.primary,
+              arrowColor: colors.primary,
               textDayFontWeight: '500',
               textMonthFontWeight: 'bold',
               textDayHeaderFontWeight: 'bold',
@@ -37,7 +38,7 @@ const styles = StyleSheet.create({
   centered: {
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#fff',
+    backgroundColor: colors.background,
   },
   container: {
     flex: 1,

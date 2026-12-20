@@ -1,3 +1,4 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { useState } from 'react';
 import CounterButton from '@/components/CounterButton';
@@ -5,6 +6,7 @@ import ListDestinations from '@/components/ListDestinations';
 import ModalSelected from '@/components/ModalSelected';
 import StarRating from '@/components/StarRating';
 import { winterDestinations } from '@/database/destinations';
+import { FAVORITES_KEY } from '@/hooks/useFavorites';
 
 function Counter() {
   const [count, setCount] = useState(1);
@@ -53,13 +55,45 @@ describe('ListDestinations', () => {
     others.forEach((d) => expect(screen.queryByText(d.name)).toBeNull());
   });
 
-  it('toggles a favorite', async () => {
-    await render(<ListDestinations selectedCategory="All" />);
-    const name = winterDestinations[0].name;
+  const notFavorite = winterDestinations.find((d) => !d.favorite)!;
+  const favorite = winterDestinations.find((d) => d.favorite)!;
 
-    await fireEvent.press(screen.getByLabelText(`Add ${name} to favorites`));
+  beforeEach(() => AsyncStorage.clear());
+
+  it('starts with the favorites marked in the data', async () => {
+    await render(<ListDestinations selectedCategory="All" />);
+
     expect(
-      screen.getByLabelText(`Remove ${name} from favorites`),
+      screen.getByLabelText(`Remove ${favorite.name} from favorites`),
+    ).toBeOnTheScreen();
+    expect(
+      screen.getByLabelText(`Add ${notFavorite.name} to favorites`),
+    ).toBeOnTheScreen();
+  });
+
+  it('toggles a favorite and saves it', async () => {
+    await render(<ListDestinations selectedCategory="All" />);
+
+    await fireEvent.press(
+      screen.getByLabelText(`Add ${notFavorite.name} to favorites`),
+    );
+
+    expect(
+      screen.getByLabelText(`Remove ${notFavorite.name} from favorites`),
+    ).toBeOnTheScreen();
+    const saved = JSON.parse((await AsyncStorage.getItem(FAVORITES_KEY))!);
+    expect(saved).toContain(notFavorite.id);
+  });
+
+  it('restores the saved favorites', async () => {
+    await AsyncStorage.setItem(FAVORITES_KEY, JSON.stringify([notFavorite.id]));
+    await render(<ListDestinations selectedCategory="All" />);
+
+    expect(
+      await screen.findByLabelText(`Remove ${notFavorite.name} from favorites`),
+    ).toBeOnTheScreen();
+    expect(
+      screen.getByLabelText(`Add ${favorite.name} to favorites`),
     ).toBeOnTheScreen();
   });
 });

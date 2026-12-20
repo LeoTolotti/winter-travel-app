@@ -1,6 +1,6 @@
-import { Colors } from '@/utils/colors';
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { colors, fontSizes } from '@/theme';
 
 interface Props {
   count: number;
@@ -61,7 +61,7 @@ const styles = StyleSheet.create({
     width: 40,
     height: 50,
     borderRadius: 20,
-    backgroundColor: Colors.buttonSecondary,
+    backgroundColor: colors.primary,
     alignItems: 'center',
     justifyContent: 'center',
     zIndex: 2,
@@ -70,13 +70,13 @@ const styles = StyleSheet.create({
     opacity: 0.4,
   },
   symbol: {
-    fontSize: 20,
+    fontSize: fontSizes.xl,
     fontWeight: 'bold',
-    color: Colors.snow,
+    color: colors.textOnDark,
   },
   countBox: {
     position: 'absolute',
-    backgroundColor: Colors.frost,
+    backgroundColor: colors.border,
     justifyContent: 'center',
     alignItems: 'center',
     width: 80,
@@ -84,7 +84,7 @@ const styles = StyleSheet.create({
     zIndex: 1,
   },
   count: {
-    fontSize: 18,
+    fontSize: fontSizes.lg,
     fontWeight: '600',
     textAlign: 'center',
   },

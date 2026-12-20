@@ -9,11 +9,11 @@ import {
   Dimensions,
   useAnimatedValue,
 } from 'react-native';
-import { Colors } from '@/utils/colors';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { URLs } from '@/utils/urls';
 import { Pages } from '@/utils/pages';
 import { texts } from '@/database/texts';
+import { colors, fonts, fontSizes } from '@/theme';
 
 const { width, height } = Dimensions.get('window');
 const borderRadiusTop = Math.min(width, height) * 0.15;
@@ -52,7 +52,11 @@ export default function Welcome() {
         <Text style={styles.text}>{texts.en.enjoyTravelDescription}</Text>
         <Pressable style={styles.button} onPress={handleHome}>
           <Text style={styles.textButton}>{texts.en.go}</Text>
-          <Ionicons name="arrow-forward-outline" size={30} color="#9abce0" />
+          <Ionicons
+            name="arrow-forward-outline"
+            size={30}
+            color={colors.primarySoft}
+          />
         </Pressable>
       </View>
     </View>
@@ -64,7 +68,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   boxImage: {
-    backgroundColor: Colors.background,
+    backgroundColor: colors.backgroundDark,
     width: '100%',
     height: '60%',
     borderRadius: borderRadiusTop,
@@ -82,18 +86,18 @@ const styles = StyleSheet.create({
     gap: 32,
   },
   title: {
-    fontFamily: 'Merriweather',
-    color: Colors.shadow,
-    fontSize: 32,
+    fontFamily: fonts.serif,
+    color: colors.text,
+    fontSize: fontSizes.display,
   },
   text: {
-    fontFamily: 'Merriweather',
-    color: Colors.shadow,
-    fontSize: 16,
+    fontFamily: fonts.serif,
+    color: colors.text,
+    fontSize: fontSizes.md,
     lineHeight: 24,
   },
   button: {
-    backgroundColor: Colors.buttonSecondary,
+    backgroundColor: colors.primary,
     paddingHorizontal: 16,
     paddingVertical: 10,
     alignSelf: 'flex-start',
@@ -104,7 +108,7 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   textButton: {
-    color: Colors.snow,
-    fontSize: 20,
+    color: colors.textOnDark,
+    fontSize: fontSizes.xl,
   },
 });

@@ -1,8 +1,8 @@
-import { Colors } from '@/utils/colors';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Tabs } from 'expo-router';
 import type { ComponentProps } from 'react';
 import type { ColorValue } from 'react-native';
+import { colors } from '@/theme';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
 
@@ -24,10 +24,10 @@ export default function TabsLayout() {
           margin: 15,
           bottom: 20,
           elevation: 10,
-          backgroundColor: Colors.snow,
+          backgroundColor: colors.surface,
           borderRadius: 30,
           height: 60,
-          shadowColor: '#000',
+          shadowColor: colors.shadow,
           shadowOffset: { width: 0, height: 10 },
           shadowOpacity: 0.25,
           shadowRadius: 3.5,
@@ -40,8 +40,8 @@ export default function TabsLayout() {
           flex: 1,
         },
 
-        tabBarActiveTintColor: Colors.background,
-        tabBarInactiveTintColor: Colors.ice,
+        tabBarActiveTintColor: colors.backgroundDark,
+        tabBarInactiveTintColor: colors.inactive,
       }}
     >
       <Tabs.Screen

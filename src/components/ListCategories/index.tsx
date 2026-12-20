@@ -1,7 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, TouchableOpacity, ScrollView } from 'react-native';
 import { winterDestinations } from '@/database/destinations';
-import { Colors } from '@/utils/colors';
+import { colors } from '@/theme';
 
 // The destination list is static, so the categories are computed once
 const categories = [
@@ -63,10 +63,10 @@ const styles = StyleSheet.create({
   },
   selectedButton: {},
   categoryText: {
-    color: '#000',
+    color: colors.shadow,
   },
   selectedText: {
-    color: Colors.background,
+    color: colors.backgroundDark,
     fontWeight: 900,
   },
 });

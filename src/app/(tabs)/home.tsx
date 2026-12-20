@@ -6,6 +6,7 @@ import ListDestinations from '@/components/ListDestinations';
 import { texts } from '@/database/texts';
 import { useState } from 'react';
 import { StyleSheet, View, ScrollView } from 'react-native';
+import { colors, fontSizes } from '@/theme';
 
 export default function Home() {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
@@ -35,7 +36,7 @@ const styles = StyleSheet.create({
   centered: {
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#fff',
+    backgroundColor: colors.background,
   },
   container: {
     flex: 1,
@@ -48,8 +49,8 @@ const styles = StyleSheet.create({
   },
 
   text: {
-    fontSize: 32,
+    fontSize: fontSizes.display,
     fontWeight: 'bold',
-    color: '#000',
+    color: colors.textStrong,
   },
 });
