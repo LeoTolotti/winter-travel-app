@@ -1,4 +1,5 @@
 import { winterDestinations } from '@/database/destinations';
+import { bookingSummary } from '@/utils/booking';
 import {
   ALL_CATEGORIES,
   filterByCategory,
@@ -58,5 +59,20 @@ describe('destination data', () => {
   it('uses unique ids', () => {
     const ids = winterDestinations.map((d) => d.id);
     expect(new Set(ids).size).toBe(ids.length);
+  });
+});
+
+describe('bookingSummary', () => {
+  const zermatt = winterDestinations[0];
+
+  it('uses the singular for one traveler', () => {
+    expect(bookingSummary(zermatt, 1)).toBe(
+      'Zermatt · 1 traveler · 5 days\nTotal: $4,800',
+    );
+  });
+
+  it('multiplies the price by the number of travelers', () => {
+    expect(bookingSummary(zermatt, 3)).toContain('3 travelers');
+    expect(bookingSummary(zermatt, 3)).toContain('Total: $14,400');
   });
 });

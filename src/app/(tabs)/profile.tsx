@@ -1,5 +1,6 @@
 import { FocusAnimatedView } from '@/components/FocusAnimatedView';
 import {
+  Alert,
   StyleSheet,
   View,
   Text,
@@ -15,7 +16,18 @@ import { texts } from '@/database/texts';
 import { colors, fontSizes, radius, spacing } from '@/theme';
 
 export default function Profile() {
-  const handleExit = () => Pages.index();
+  const showComingSoon = () =>
+    Alert.alert(texts.en.comingSoonTitle, texts.en.comingSoonMessage);
+
+  const handleExit = () =>
+    Alert.alert(texts.en.logoutTitle, texts.en.logoutMessage, [
+      { text: texts.en.cancel, style: 'cancel' },
+      {
+        text: texts.en.logout,
+        style: 'destructive',
+        onPress: () => Pages.index(),
+      },
+    ]);
   const [user] = useState({
     name: 'Isabela Martins',
     email: 'isabela.martins@email.com',
@@ -31,17 +43,32 @@ export default function Profile() {
         </View>
 
         <View style={styles.section}>
-          <TouchableOpacity style={styles.option}>
+          <TouchableOpacity
+            style={styles.option}
+            onPress={showComingSoon}
+            accessibilityRole="button"
+            accessibilityLabel={texts.en.favorites}
+          >
             <Ionicons name="heart-outline" size={22} color={colors.textBody} />
             <Text style={styles.optionText}>{texts.en.favorites}</Text>
           </TouchableOpacity>
 
-          <TouchableOpacity style={styles.option}>
+          <TouchableOpacity
+            style={styles.option}
+            onPress={showComingSoon}
+            accessibilityRole="button"
+            accessibilityLabel={texts.en.travelHistory}
+          >
             <Ionicons name="time-outline" size={22} color={colors.textBody} />
             <Text style={styles.optionText}>{texts.en.travelHistory}</Text>
           </TouchableOpacity>
 
-          <TouchableOpacity style={styles.option}>
+          <TouchableOpacity
+            style={styles.option}
+            onPress={showComingSoon}
+            accessibilityRole="button"
+            accessibilityLabel={texts.en.settings}
+          >
             <Ionicons
               name="settings-outline"
               size={22}
@@ -50,7 +77,12 @@ export default function Profile() {
             <Text style={styles.optionText}>{texts.en.settings}</Text>
           </TouchableOpacity>
 
-          <TouchableOpacity style={styles.option} onPress={handleExit}>
+          <TouchableOpacity
+            style={styles.option}
+            onPress={handleExit}
+            accessibilityRole="button"
+            accessibilityLabel={texts.en.logout}
+          >
             <Ionicons name="log-out-outline" size={22} color={colors.danger} />
             <Text style={[styles.optionText, { color: colors.danger }]}>
               {texts.en.logout}
