@@ -18,7 +18,7 @@ export default function ListDestinations({
   destinations = winterDestinations,
 }: Props) {
   const [selected, setSelected] = useState<Destination | null>(null);
-  const { isFavorite, toggleFavorite } = useFavorites(destinations);
+  const { isFavorite, toggleFavorite } = useFavorites();
   const listRef = useRef<FlatList<Destination>>(null);
   const window = useWindowDimensions();
   const { width } = cardSize(window);

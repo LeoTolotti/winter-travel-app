@@ -18,6 +18,8 @@ export const texts = {
     selectedDay: 'Selected Day',
     calendar: 'Calendar',
     noResults: 'No destinations found',
+    noFavorites: 'Tap the heart on a destination to save it here',
+    back: 'Back',
     cancel: 'Cancel',
     confirm: 'Confirm',
     confirmBookingTitle: 'Confirm booking',

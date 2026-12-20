@@ -1,5 +1,5 @@
-import CardLocations from '@/components/CardLocations';
 import DescriptionTab from '@/components/DescriptionTab';
+import DestinationGrid from '@/components/DestinationGrid';
 import { FocusAnimatedView } from '@/components/FocusAnimatedView';
 import HeaderTabs from '@/components/HeaderTabs';
 import ModalSelected from '@/components/ModalSelected';
@@ -10,14 +10,15 @@ import { searchDestinations } from '@/utils/destination';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import {
-  FlatList,
   StyleSheet,
-  Text,
   TextInput,
   type TextInputInstance,
   View,
 } from 'react-native';
 import { colors, fontSizes, radius, spacing } from '@/theme';
+
+// Room for the floating tab bar
+const TAB_BAR_SPACE = 120;
 
 export default function Search() {
   const [searchText, setSearchText] = useState('');
@@ -55,25 +56,11 @@ export default function Search() {
                 autoCorrect={false}
                 returnKeyType="search"
               />
-              <FlatList
-                data={filteredData}
-                keyExtractor={(item) => String(item.id)}
-                numColumns={2}
-                columnWrapperStyle={styles.row}
-                contentContainerStyle={styles.list}
-                showsVerticalScrollIndicator={false}
-                keyboardShouldPersistTaps="handled"
-                keyboardDismissMode="on-drag"
-                initialNumToRender={6}
-                renderItem={({ item }) => (
-                  <CardLocations
-                    destiny={item}
-                    openModal={setSelectedDestination}
-                  />
-                )}
-                ListEmptyComponent={
-                  <Text style={styles.empty}>{texts.en.noResults}</Text>
-                }
+              <DestinationGrid
+                destinations={filteredData}
+                onSelect={setSelectedDestination}
+                emptyText={texts.en.noResults}
+                bottomInset={TAB_BAR_SPACE}
               />
             </View>
           </DescriptionTab>
@@ -106,14 +93,6 @@ const styles = StyleSheet.create({
     marginTop: spacing.md,
     paddingHorizontal: spacing.lg,
   },
-  list: {
-    gap: spacing.lg,
-    // Room for the floating tab bar
-    paddingBottom: 120,
-  },
-  row: {
-    gap: spacing.lg,
-  },
   input: {
     height: 44,
     borderColor: colors.placeholder,
@@ -122,12 +101,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
     marginVertical: spacing.md,
     color: colors.textBody,
-    fontSize: fontSizes.md,
-  },
-  empty: {
-    textAlign: 'center',
-    marginTop: spacing.xxxl,
-    color: colors.textMuted,
     fontSize: fontSizes.md,
   },
 });

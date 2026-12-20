@@ -62,7 +62,12 @@ export default function Welcome() {
       <View style={styles.boxText}>
         <Text style={styles.title}>{texts.en.travelWinter}</Text>
         <Text style={styles.text}>{texts.en.enjoyTravelDescription}</Text>
-        <Pressable style={styles.button} onPress={handleHome}>
+        <Pressable
+          style={styles.button}
+          onPress={handleHome}
+          accessibilityRole="button"
+          accessibilityLabel={texts.en.go}
+        >
           <Text style={styles.textButton}>{texts.en.go}</Text>
           <Ionicons
             name="arrow-forward-outline"

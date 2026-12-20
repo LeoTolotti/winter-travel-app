@@ -45,7 +45,7 @@ export default function Profile() {
         <View style={styles.section}>
           <TouchableOpacity
             style={styles.option}
-            onPress={showComingSoon}
+            onPress={Pages.favorites}
             accessibilityRole="button"
             accessibilityLabel={texts.en.favorites}
           >

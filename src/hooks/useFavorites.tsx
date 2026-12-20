@@ -1,5 +1,15 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  createContext,
+  type ReactNode,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
+import { winterDestinations } from '@/database/destinations';
 import type { Destination } from '@/types/destination';
 
 export const FAVORITES_KEY = 'winter-travel:favorites:v1';
@@ -8,7 +18,7 @@ export const FAVORITES_KEY = 'winter-travel:favorites:v1';
  * Favorite destination ids, saved on the device.
  * Until something is saved, the `favorite` flag of the data is the default.
  */
-export function useFavorites(destinations: Destination[]) {
+function useFavoritesState(destinations: Destination[]) {
   const [favorites, setFavorites] = useState<number[]>(() =>
     destinations.filter((d) => d.favorite).map((d) => d.id),
   );
@@ -55,5 +65,36 @@ export function useFavorites(destinations: Destination[]) {
     [favorites],
   );
 
-  return { favorites, isFavorite, toggleFavorite };
+  return useMemo(
+    () => ({ favorites, isFavorite, toggleFavorite }),
+    [favorites, isFavorite, toggleFavorite],
+  );
+}
+
+type FavoritesValue = ReturnType<typeof useFavoritesState>;
+
+const FavoritesContext = createContext<FavoritesValue | null>(null);
+
+/** One favorites state for the whole app, so every screen sees the same hearts */
+export function FavoritesProvider({
+  children,
+  destinations = winterDestinations,
+}: {
+  children: ReactNode;
+  destinations?: Destination[];
+}) {
+  const value = useFavoritesState(destinations);
+  return (
+    <FavoritesContext.Provider value={value}>
+      {children}
+    </FavoritesContext.Provider>
+  );
+}
+
+export function useFavorites() {
+  const value = useContext(FavoritesContext);
+  if (!value) {
+    throw new Error('useFavorites must be used inside <FavoritesProvider>');
+  }
+  return value;
 }

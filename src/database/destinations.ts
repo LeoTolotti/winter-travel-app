@@ -6,7 +6,7 @@ export const winterDestinations: Destination[] = [
     name: 'Zermatt, Switzerland',
     description:
       'A charming alpine village at the foot of the Matterhorn, perfect for skiers and snow lovers.',
-    rating: 2.9,
+    rating: 4.8,
     price: 4800,
     days: 5,
     categories: ['Skiing', 'Romantic', 'Luxury'],
