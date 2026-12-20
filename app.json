@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "travel-app",
-    "slug": "travel-app",
+    "name": "Winter Travel",
+    "slug": "winter-travel",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "baseapp",
+    "scheme": "wintertravel",
     "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": true,
