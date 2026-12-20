@@ -19,28 +19,28 @@ function Counter() {
 }
 
 describe('StarRating', () => {
-  it('describes the rating for screen readers', () => {
-    render(<StarRating rating={4.7} />);
+  it('describes the rating for screen readers', async () => {
+    await render(<StarRating rating={4.7} />);
     expect(screen.getByLabelText('Rated 4.7 out of 5')).toBeOnTheScreen();
   });
 });
 
 describe('CounterButton', () => {
-  it('increases and never goes below the minimum', () => {
-    render(<Counter />);
+  it('increases and never goes below the minimum', async () => {
+    await render(<Counter />);
 
-    fireEvent.press(screen.getByLabelText('Decrease travelers'));
+    await fireEvent.press(screen.getByLabelText('Decrease travelers'));
     expect(screen.getByLabelText('Travelers: 1')).toBeOnTheScreen();
 
-    fireEvent.press(screen.getByLabelText('Increase travelers'));
-    fireEvent.press(screen.getByLabelText('Increase travelers'));
+    await fireEvent.press(screen.getByLabelText('Increase travelers'));
+    await fireEvent.press(screen.getByLabelText('Increase travelers'));
     expect(screen.getByLabelText('Travelers: 3')).toBeOnTheScreen();
   });
 });
 
 describe('ListDestinations', () => {
-  it('shows only destinations of the selected category', () => {
-    render(<ListDestinations selectedCategory="Skiing" />);
+  it('shows only destinations of the selected category', async () => {
+    await render(<ListDestinations selectedCategory="Skiing" />);
 
     const skiing = winterDestinations.filter((d) =>
       d.categories.includes('Skiing'),
@@ -53,11 +53,11 @@ describe('ListDestinations', () => {
     others.forEach((d) => expect(screen.queryByText(d.name)).toBeNull());
   });
 
-  it('toggles a favorite', () => {
-    render(<ListDestinations selectedCategory="All" />);
+  it('toggles a favorite', async () => {
+    await render(<ListDestinations selectedCategory="All" />);
     const name = winterDestinations[0].name;
 
-    fireEvent.press(screen.getByLabelText(`Add ${name} to favorites`));
+    await fireEvent.press(screen.getByLabelText(`Add ${name} to favorites`));
     expect(
       screen.getByLabelText(`Remove ${name} from favorites`),
     ).toBeOnTheScreen();
@@ -67,24 +67,24 @@ describe('ListDestinations', () => {
 describe('ModalSelected', () => {
   const destination = winterDestinations[0];
 
-  it('starts with one traveler and updates the total', () => {
-    render(
+  it('starts with one traveler and updates the total', async () => {
+    await render(
       <ModalSelected selectedDestination={destination} onClose={jest.fn()} />,
     );
 
     expect(screen.getByLabelText('Total price')).toHaveTextContent('$4,800');
-    fireEvent.press(screen.getByLabelText('Increase travelers'));
+    await fireEvent.press(screen.getByLabelText('Increase travelers'));
     expect(screen.getByLabelText('Total price')).toHaveTextContent('$9,600');
     expect(screen.getByText(/days/)).toBeOnTheScreen();
   });
 
-  it('closes from the close button', () => {
+  it('closes from the close button', async () => {
     const onClose = jest.fn();
-    render(
+    await render(
       <ModalSelected selectedDestination={destination} onClose={onClose} />,
     );
 
-    fireEvent.press(screen.getByLabelText('Close'));
+    await fireEvent.press(screen.getByLabelText('Close'));
     expect(onClose).toHaveBeenCalled();
   });
 });
